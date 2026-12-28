@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI時代のプログラミング入門 ／ プログラミングJavaⅠ DO Week（小板）</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#ffffff;--ink:#0f172a;--soft:#334155;--line:#a7b1be}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#dce2e9;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+.topnav{position:sticky;top:0;z-index:60;background:rgba(220,226,233,.96);border-bottom:1px solid #c2cbd6}
+.topnav .inner{max-width:1040px;margin:0 auto;padding:7px 16px;display:flex;align-items:center;gap:12px;min-height:50px}
+.topnav .brand{font-weight:800;font-size:14px;line-height:1.35;color:#0f172a;text-decoration:none}
+.topnav .brand small{display:block;font-weight:700;font-size:12px;color:#334155}
+.topnav .who{margin-left:auto;font-size:13px;color:#334155;text-align:right;line-height:1.35}
+.topnav .who b{color:#0f172a}.lnk{background:none;border:0;padding:0;color:#0E4A82;text-decoration:underline;cursor:pointer;font-size:inherit}
+.sheet{max-width:1040px;margin:18px auto 40px;background:var(--paper);border:1px solid var(--line);border-top:6px solid #0f766e;border-radius:8px;box-shadow:0 8px 30px rgba(20,30,45,.10);--accent:#1668B5;--accent-deep:#0E4A82;--accentbg:#dbeafb;--accentbd:#7fb1e0;border-top-color:#1668B5;overflow:clip}
+.pad{padding:26px 40px 40px}
+.hero{display:block;width:100%;height:auto;background:#06103A}
+h1{font-size:30px;line-height:1.35;margin:0}h2{font-size:24px;line-height:1.4;margin:0}h3{font-size:18px;line-height:1.5;margin:0}
+p{margin:.5em 0;text-wrap:pretty}.soft{color:var(--soft)}.small{font-size:14px}
+.facts{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px}
+.facts li{padding-left:16px;position:relative}.facts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.start{margin-top:20px;padding:20px 22px;background:var(--accentbg);border:1px solid var(--accentbd);border-radius:12px}
+.start .row{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:10px}
+label.f{display:block;font-weight:700;font-size:15px}label.f input{display:block;width:100%;margin-top:4px}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border:1.5px solid #7c8aa0;border-radius:8px;background:#fff;font-size:16px;line-height:1.6}
+textarea{resize:vertical;min-height:84px}input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.opt:focus-within{outline:3px solid #f59e0b;outline-offset:2px}
+input:disabled,textarea:disabled,select:disabled{background:#eef2f7;color:#475569}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:24px;border:2px solid var(--accent);background:var(--accent);color:#fff;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.sub{background:var(--paper)!important;color:var(--accent-deep)!important}.btn:disabled{opacity:.55;cursor:default}.btn.sm{min-height:40px;padding:0 18px;font-size:15px;border-radius:20px}
+.btn.go{animation:go 1.6s ease-in-out infinite}@keyframes go{50%{box-shadow:0 0 0 8px rgba(22,104,181,.18)}}
+.err{color:#B3261E;font-weight:700;min-height:1.6em;margin:.4em 0 0}
+.bar{margin:0;padding:11px 40px;font-weight:700;font-size:15px;background:#fff0bf;color:#4f3a00;border-bottom:1px solid #e2b52e}
+/* 90分の地図 */
+.map{display:flex;gap:4px;padding:18px 40px 8px;list-style:none;margin:0}
+.map li{flex:var(--m) 1 0;min-width:46px}.map li:last-child{min-width:64px}
+.map button{width:100%;height:58px;padding:4px 2px;border:2px solid transparent;border-radius:8px;background:#33507F;color:#fff;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap}
+.map .q button{background:#FFD84A;color:#1B1C3A}.map button small{display:block;font-weight:500;font-size:11.5px}
+.map .done button::after{content:"✓";position:absolute;right:4px;bottom:0;font-size:14px;font-weight:900}
+.map .now button{border-color:#0f172a;box-shadow:0 0 0 2px #fff inset}
+.mapnote{margin:0;padding:0 40px;font-size:13px;color:var(--soft)}
+/* 動画 */
+.vbox{position:relative;margin:16px 0 0;background:#06103A;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.vbox video{display:block;width:100%;height:100%}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(6,16,58,.9);color:#fff;text-align:center;padding:16px}
+.over[hidden]{display:none}.over b{font-size:26px}.over .btn.sub{background:transparent!important;color:#fff!important;border-color:#9fb7e8!important}.cm-bgb{display:none!important}
+.nav2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+details.fold{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:0 16px;background:#f8fafc}details.fold summary{cursor:pointer;padding:11px 0;font-weight:700}details.fold[open]{padding-bottom:14px}
+.subs{max-height:320px;overflow:auto;margin:0;padding:0;list-style:none;font-size:15px}.subs li{display:grid;grid-template-columns:54px 62px 1fr;gap:8px;padding:3px 0}.subs button{border:0;background:none;color:#0E4A82;text-decoration:underline;cursor:pointer;padding:0;text-align:left;font-variant-numeric:tabular-nums}.subs span{font-weight:700;font-size:13px;color:#334155}
+/* 問題 */
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+.timer{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;padding:6px 18px;border:2px solid var(--accentbd);background:var(--accentbg);border-radius:26px}
+.timer small{font-size:13px;font-weight:700}.timer.over0{background:#fff0bf;border-color:#e2b52e;color:#4f3a00}
+.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:3px 12px 3px 8px;border-radius:16px;background:#eef2f7;border:1px solid #c2cbd6}
+.lamp i{width:14px;height:14px;border-radius:50%;background:#D92D3A}.lamp.y i{background:#E3A008}.lamp.g i{background:#1E9E5A}
+.qc{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:20px 24px;background:#fff}
+.qc>.t{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.qc .no{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:30px;padding:0 10px;border-radius:15px;background:#0f172a;color:#fff;font-weight:800;font-size:15px}
+.qc .st{margin:.7em 0 0;font-weight:700;font-size:17px;line-height:1.7}
+pre.code.jp{white-space:pre-wrap;font-family:inherit;font-size:16px}.topnav .tn{margin-left:auto;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.topnav .tn:empty{display:none}.topnav .tn:not(:empty)+.who{margin-left:0}pre.code{margin:12px 0 0;padding:14px 18px;background:#0B1226;color:#E8EEFC;border-radius:10px;overflow:auto;font:600 15.5px/1.7 "SFMono-Regular",Consolas,Menlo,"DejaVu Sans Mono",monospace;tab-size:4}
+code{font-family:"SFMono-Regular",Consolas,Menlo,"DejaVu Sans Mono",monospace;background:#e8edf3;border-radius:4px;padding:1px 6px;font-size:.95em}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1.5px solid #b8c2ce;border-radius:10px;cursor:pointer;background:#fff}.opt input{width:20px;height:20px;flex:none;accent-color:#1668B5;margin:0}
+.opt:has(input:checked){border-color:var(--accent)!important;background:var(--accentbg)!important;font-weight:700}
+.opt .k{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips button{min-height:44px;padding:6px 16px;border:1.5px solid #7c8aa0;border-radius:10px;background:#fff;cursor:pointer;font-weight:700}.chips button:disabled{opacity:.35;cursor:default}
+.seq{margin:10px 0 0;padding:10px 14px;border:1.5px dashed #7c8aa0;border-radius:10px;min-height:48px;font-weight:700}
+.inl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}.inl label{display:flex;align-items:center;gap:10px;font-weight:700}.inl input[type=text]{width:180px}
+.conf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px;font-weight:700;border:0;padding:0;margin-inline:0}
+.conf label{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1.5px solid #b8c2ce;border-radius:16px;cursor:pointer;background:#fff}.conf label:has(input:checked){border-color:var(--accent)!important;background:var(--accentbg)!important}.conf input{accent-color:#1668B5;margin:0}
+.step2{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.step2.lock>.in{display:none}.step2 .lk{color:var(--soft);font-weight:700}.step2:not(.lock) .lk{display:none}
+.ask{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:10px 12px;border-radius:10px;background:#eef2f7}.ask p{margin:0;flex:1}
+.ans{margin-top:16px;padding:12px 16px;border-radius:10px;border-left:6px solid #1E9E5A;background:#c9f4d8}.ans.ng{border-color:#D92D3A;background:#ffd3d1}.ans.fr{border-color:#1668B5;background:#dbeafb}.ans p{margin:.25em 0 0}.ans .h{font-weight:800;font-size:17px}
+.ans .grow{font-weight:700;color:#7A1F1F}
+.sum{margin-top:18px;padding:18px 22px;border-radius:12px;background:var(--accentbg);border:1px solid var(--accentbd);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.sum b{font-size:22px}
+.topic{margin-top:16px;padding:16px 20px;border:2px solid #e2b52e;background:#fff8df;border-radius:12px;font-weight:800;font-size:19px;line-height:1.65;color:#3d2e00}
+.cnt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;margin:.3em 0 0}
+.res{width:100%;border-collapse:collapse;margin-top:14px}.res th,.res td{border:1px solid #b8c2ce;padding:8px 12px;text-align:left;vertical-align:top}.res th{background:#eef2f7}
+[hidden]{display:none!important}
+@media (max-width:760px){.pad{padding:20px 18px 30px}.map{padding:14px 18px 6px;display:grid;grid-template-columns:repeat(6,1fr)}.mapnote,.bar{padding-left:18px;padding-right:18px}.start .row{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.qc{padding:16px}h1{font-size:25px}h2{font-size:21px}.topnav .brand small{display:none}.btn{width:100%}.btn.sm{width:auto}.over b{font-size:19px}.over{gap:10px}.subs li{grid-template-columns:48px 1fr}.subs span{display:none}}
+@media (prefers-reduced-motion:reduce){.btn.go{animation:none}}
+@media print{.topnav,.map,.vbox,.nav2{display:none}.sheet{border:0;box-shadow:none}}
+</style>
+<!-- colormenu:start -->
+<script>/* ============================================================================
+ * colormenu.js — 資料の配色を，学生が5つから選べるメニュー（全科目共通の部品．2026-12-25，小板）
+ * ----------------------------------------------------------------------------
+ *  ・標準（今までの色）／クリーム／ミント／ラベンダー／ナイト
+ *  ・選んだ配色は，そのブラウザの localStorage（koita-color）に残る．同じサイトのほかの資料にも効く
+ *  ・ページの CSS を読んで，選んだ配色の上書きを <style id="cm-over"> に作る．もとの CSS は変えない
+ *  ・赤＝注意，黄＝補足，緑＝確認 などの「意味のある色」は変えない（ナイトでは明るさだけ反転する）
+ *  ・図（svg・画像）の色も変えない（ナイトの svg は明暗だけ反転し，色合いは残す）
+ *  ・印刷は，どれを選んでいても標準の色になる
+ *  ・「配色」のとなりに，背景の写真（bgphoto.js）を出すか選ぶ「背景」のボタンを置く（2026-12-27，小板）．
+ *    localStorage（koita-bg）に残る．写真のないページには出さない
+ *  ・確認用：URL の ?color=mint のように書くと，その配色で開く（記憶はしない）
+ *  色を足す・直すときは，下の T だけを直す
+ * ========================================================================== */
+(function () {
+  'use strict';
+  if (window.koitaColor) return;
+  // h・c＝灰色に混ぜる色合いと強さ，paper＝用紙，bg＝用紙の外，a＝メイン，ad＝濃いメイン，al＝淡い地，ab＝淡い枠
+  var T = {
+    std:      { n: '標準',       bg: '#dce2e9', paper: '#ffffff', a: '#0f766e' },
+    cream:    { n: 'クリーム',   bg: '#e9dfcc', paper: '#fdf9f1', a: '#6f4224', ad: '#4e2d17', al: '#f3e8d8', ab: '#c5a98f', h: 75,  c: .022 },
+    mint:     { n: 'ミント',     bg: '#c5e9d9', paper: '#fbfffd', a: '#087350', ad: '#05503a', al: '#dcf5ea', ab: '#84b9a8', h: 168, c: .024 },
+    lavender: { n: 'ラベンダー', bg: '#e4dcfb', paper: '#fefdff', a: '#5a2fb8', ad: '#3f1f85', al: '#ece6ff', ab: '#ac97dc', h: 295, c: .026 },
+    night:    { n: 'ナイト',     bg: '#0b1424', paper: '#16233c', a: '#69a9e4', ad: '#a9cff3', al: '#1f3355', ab: '#4e7faf', h: 262, c: .035, dark: 1 }
+  };
+  var KEYS = Object.keys(T), KEY = 'koita-color', root = document.documentElement, cur = 'std', forced = null;
+  var q = (location.search.match(/[?&]color=([a-z]+)/) || [])[1];
+  if (q && T[q]) forced = q;
+  function saved() { try { var v = localStorage.getItem(KEY); return T[v] ? v : 'std'; } catch (e) { return 'std'; } }
+
+  /* ---- 背景の写真を出すか ---- */
+  var BG = 'koita-bg', bgOff = false, bgb = null;
+  function bgSaved() { try { return localStorage.getItem(BG) === 'off'; } catch (e) { return false; } }
+  function setBg(off, keep) {
+    bgOff = off; root.classList.toggle('cm-nobg', off);
+    if (bgb) { bgb.setAttribute('aria-checked', !off); bgb.title = '背景の写真：' + (off ? 'なし' : 'あり'); }
+    if (keep) { try { localStorage.setItem(BG, off ? 'off' : 'on'); } catch (e) {} }
+  }
+  setBg(bgSaved());
+  function hasBg() { return [].some.call(document.scripts, function (x) { return x.text.indexOf("KEY = 'bgphoto-last") > 0; }); }
+
+  /* ---- 色の計算（OKLCH）---- */
+  function lin(v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }
+  function gam(v) { v = v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055; return Math.round(Math.min(1, Math.max(0, v)) * 255); }
+  function toLch(r, g, b) {
+    r = lin(r); g = lin(g); b = lin(b);
+    var l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    var A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s;
+    return [.2104542553 * l + .793617785 * m - .0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)];
+  }
+  function rgb(L, C, H, al) {
+    var A = C * Math.cos(H), B = C * Math.sin(H);
+    var l = Math.pow(L + .3963377774 * A + .2158037573 * B, 3), m = Math.pow(L - .1055613458 * A - .0638541728 * B, 3), s = Math.pow(L - .0894841775 * A - 1.291485548 * B, 3);
+    return 'rgba(' + [gam(4.0767416621 * l - 3.3077115913 * m + .2309699292 * s), gam(-1.2684380046 * l + 2.6097574011 * m - .3413193965 * s), gam(-.0041960863 * l - .7034186147 * m + 1.707614701 * s), al].join(',') + ')';
+  }
+  function hex(h) { h = h.slice(1); if (h.length < 6) h = h.replace(/./g, '$&$&'); var a = [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); a.push(h.length > 6 ? parseInt(h.substr(6, 2), 16) / 255 : 1); return a; }
+  function parse(s) {
+    if (s[0] === '#') return hex(s);
+    if (s === 'white') return [255, 255, 255, 1];
+    if (s === 'black') return [0, 0, 0, 1];
+    var n = s.match(/[\d.]+%?/g).map(function (x) { return /%$/.test(x) ? parseFloat(x) / 100 : +x; });
+    if (n.length < 4) n.push(1);
+    return n;
+  }
+  function map(s, t, shadow) {
+    var p = parse(s), x = toLch(p[0], p[1], p[2]), L = x[0], C = x[1], H = x[2], gray = C < .055, th = t.h * Math.PI / 180;
+    if (shadow) return s;
+    if (t.dark) {
+      if (p[3] > .05 && p[3] < .9 && L < .45) return s;                 // 画面をおおう半透明の暗い幕は，そのまま
+      if (L > .993 && gray) { var w = hex(t.paper); return 'rgba(' + w[0] + ',' + w[1] + ',' + w[2] + ',' + p[3] + ')'; }
+      var nl = Math.min(.96, Math.max(.25, 1.13 - .875 * L));
+      return gray ? rgb(nl, t.c * (nl > .7 ? .5 : 1), th, p[3]) : rgb(nl, Math.min(C, nl < .4 ? .07 : .15), H, p[3]);
+    }
+    if (!gray) return s;
+    if (L > .993) { var v = hex(t.paper); return 'rgba(' + v[0] + ',' + v[1] + ',' + v[2] + ',' + p[3] + ')'; }
+    return rgb(L, t.c, th, p[3]);
+  }
+  var COL = /#[0-9a-fA-F]{3,8}\b|rgba?\([^()]*\)|\bwhite\b|\bblack\b/g;
+  var ACC = { '--accent': 'a', '--accent-deep': 'ad', '--accentbg': 'al', '--accentbd': 'ab' };
+
+  // 宣言の並びを「;」で分ける（括弧と引用符の中は分けない）
+  function decls(css) {
+    var out = [], d = 0, qt = '', b = '';
+    for (var i = 0; i < css.length; i++) {
+      var ch = css[i];
+      if (qt) { if (ch === qt) qt = ''; } else if (ch === '"' || ch === "'") qt = ch; else if (ch === '(') d++; else if (ch === ')') d--;
+      if (ch === ';' && !d && !qt) { out.push(b); b = ''; } else b += ch;
+    }
+    if (b.trim()) out.push(b);
+    return out.map(function (x) { var k = x.indexOf(':'); return [x.slice(0, k).trim(), x.slice(k + 1).trim()]; });
+  }
+  function conv(css, t, imp) {
+    var s = '';
+    decls(css).forEach(function (d) {
+      var k = d[0], v = d[1], r;
+      if (!k || /url\(/i.test(v)) return;
+      if (ACC[k]) r = t[ACC[k]];
+      else if (/shadow|filter/.test(k)) return;
+      else if (v.search(COL) < 0) return;
+      else r = v.replace(COL, function (c) { return map(c, t); });
+      if (imp && !/!important/.test(r)) r += ' !important';
+      s += k + ':' + r + ';';
+    });
+    return s;
+  }
+
+  /* ---- もとの CSS から上書きを作る ---- */
+  var SKIP = '.cm-btn,.cm-btn *,.cm-pop,.cm-pop *,svg,svg *';
+  function first(sel) { try { return document.querySelector(sel.replace(/::?(before|after|hover|focus-visible|focus|active|disabled|checked|placeholder|marker|selection|-webkit-[\w-]+)(\([^)]*\))?/g, '') || '*'); } catch (e) { return null; } }
+  function pre(sel) {
+    return sel.split(/,(?![^(\[]*[)\]])/).map(function (s) {
+      s = s.trim();
+      if (/^(:root|html)/.test(s)) return s.replace(/^(:root|html)/, '$1[data-color]');
+      return 'html[data-color] ' + s;
+    }).join(',');
+  }
+  var dark = [];
+  function block(r) {                       // ターミナルなど，はじめから暗い地の囲み
+    var m = /(^|;)\s*background(-color)?:\s*(#[0-9a-fA-F]{3,8}|rgb\([^)]*\))/.exec(r.style.cssText);
+    if (!m) return;
+    var p = parse(m[3]), x = toLch(p[0], p[1], p[2]);
+    if (x[0] > .4 || /:(hover|before|after)/.test(r.selectorText)) return;
+    var e = first(r.selectorText);
+    if (e && !e.closest('svg') && (e.tagName === 'PRE' || e.offsetHeight > 70)) dark.push(r.selectorText);
+  }
+  function walk(rules, t, fn) {
+    var s = '';
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.type === 1) s += fn(r, t);
+      else if (r.type === 4 && !/print/.test(r.media.mediaText)) { var x = walk(r.cssRules, t, fn); if (x) s += '@media ' + r.media.mediaText + '{' + x + '}'; }
+      else if (r.type === 12) { var y = walk(r.cssRules, t, fn); if (y) s += '@supports ' + r.conditionText + '{' + y + '}'; }
+    }
+    return s;
+  }
+  function rule(r, t) {
+    var sel = r.selectorText;
+    if (/^\.cm-/.test(sel)) return '';
+    var e = first(sel);
+    if (e && e.closest('svg')) return '';
+    if (t.dark && dark.length && e && e.closest(dark.join(','))) return '';
+    if (t.dark && /^pre[^,]*::?before/.test(sel) && /background[^;]*(#323f4b|rgb\(50, 63, 75\))/.test(r.style.cssText)) return '';   // ターミナルの見出し
+    var d = conv(r.style.cssText, t);
+    return d ? pre(sel) + '{' + d + '}' : '';
+  }
+  function base(t) {
+    var H = 'html[data-color]', s = H + '{background:' + t.bg + ';color-scheme:' + (t.dark ? 'dark' : 'light') + '}' +
+      H + '.cm-nobg.has-bgphoto{background-color:' + t.bg + '!important}' +
+      H + ':not(.has-bgphoto) body{background:' + t.bg + '}' +
+      H + ' body{color:' + (t.dark ? '#e6ebf3' : 'inherit') + '}' +
+      H + ' .sheet{--accent:' + t.a + ';--accent-deep:' + t.ad + ';--accentbg:' + t.al + ';--accentbd:' + t.ab + ';border-top-color:' + t.a + '}' +
+      H + ' footer.nislab-foot,' + H + ' .topnav{background:' + t.bg + 'f2!important;border-color:' + t.ab + '!important}' +
+      H + ' .topnav .links a.on{background:' + t.a + ';color:' + t.paper + '}' +
+      H + ' .bgphoto{background-color:' + t.bg + '}' + H + ' .bgphoto:after{background:' + t.bg + (t.dark ? 'd9' : '8c') + '!important}';
+    if (t.dark) s += H + ' svg:not(.cm-ic):not(.kg){filter:invert(1) hue-rotate(180deg)}' + H + ' svg svg{filter:none!important}' +
+      H + ' svg{color:#1f2933}' + H + ' img{background:#fff}' + H + ' input,' + H + ' textarea,' + H + ' select{background-color:#0f1a2e;color:#e6ebf3}' +
+      H + ' a:not([class]):not(nav a){color:#8fc1f0}';
+    return s;
+  }
+  var over = null, busy = 0;
+  function build() {
+    clearTimeout(busy); busy = 0;
+    var t = T[cur];
+    if (!over) { over = document.createElement('style'); over.id = 'cm-over'; }
+    if (cur === 'std') { root.removeAttribute('data-color'); over.textContent = ''; return; }
+    var sheets = [].filter.call(document.styleSheets, function (x) { return x.ownerNode && x.ownerNode.id !== 'cm-over' && x.ownerNode.id !== 'cm-ui' && !/print/.test(x.media.mediaText); });
+    function each(fn) { return sheets.map(function (x) { try { return walk(x.cssRules, t, fn); } catch (e) { return ''; } }).join(''); }
+    dark = [];
+    if (t.dark && document.body) each(function (r) { block(r); return ''; });
+    var css = base(t) + each(rule), n = 0;
+    // style="…" に直接書いた色
+    if (document.body) document.querySelectorAll('[style]').forEach(function (e) {
+      if (e.matches(SKIP) || e.matches('footer.nislab-foot,.bgphoto') || (dark.length && e.closest(dark.join(',')))) return;
+      var d = conv(e.getAttribute('style'), t, 1);
+      if (d) { e.setAttribute('data-cm', ++n); css += 'html[data-color] [data-cm="' + n + '"]{' + d + '}'; }
+    });
+    over.textContent = '@media screen{' + css + '}';
+    (document.body || document.head).appendChild(over);
+    root.setAttribute('data-color', cur);
+  }
+  function later() { if (!busy && cur !== 'std') busy = setTimeout(build, 150); }
+
+  /* ---- メニュー ---- */
+  var UI = '.cm-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border:1.5px solid #64748b;border-radius:18px;background:#fff;color:#1f2933;font:700 13px/1 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;cursor:pointer;white-space:nowrap}' +
+    '.cm-wrap{flex:0 0 auto;display:flex;gap:6px}.cm-wrap.cm-float{position:fixed;top:10px;right:12px;z-index:90}.cm-float .cm-btn{box-shadow:0 2px 8px rgba(0,0,0,.18)}' +
+    '.cm-tg{display:flex;width:28px;height:16px;padding:2px;border-radius:8px;background:#64748b;box-sizing:border-box}.cm-tg i{width:12px;height:12px;border-radius:50%;background:#fff}[aria-checked=true]>.cm-tg{background:#0f766e;justify-content:flex-end}' +
+    'html.cm-nobg.has-bgphoto{background-color:#dce2e9!important}.topnav .cm-wrap{gap:4px}.topnav .cm-btn{padding:0 8px;gap:5px}' +
+    'html.cm-nobg .bgphoto,html.cm-nobg footer.nislab-foot .bgcredit,html.cm-nobg footer.nislab-foot .sep3{display:none!important}' +
+    '.cm-ic{display:block;width:16px;height:16px;border-radius:50%;border:1px solid #64748b}' +
+    '.cm-pop{position:fixed;z-index:200;width:270px;max-width:calc(100vw - 16px);padding:12px;border:1px solid #94a3b8;border-radius:12px;background:#fff;color:#1f2933;box-shadow:0 12px 34px rgba(0,0,0,.28);font:14px/1.5 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}' +
+    '.cm-pop[hidden]{display:none}.cm-pop b{display:block;margin:0 0 6px;font-size:14px}' +
+    '.cm-pop button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:4px 0 0;padding:4px 10px;border:2px solid transparent;border-radius:9px;background:#f1f5f9;color:#1f2933;font:700 14px/1 inherit;font-family:inherit;text-align:left;cursor:pointer}' +
+    '.cm-pop button:hover{background:#e2e8f0}.cm-pop button[aria-checked=true]{border-color:#1f2933;background:#fff}.cm-pop button[aria-checked=true]::after{content:"\\2713  使用中";margin-left:auto;font-size:12px}' +
+    '.cm-sw{display:flex;width:54px;height:28px;border:1px solid #64748b;border-radius:6px;overflow:hidden}.cm-sw i{flex:1}' +
+    '.cm-pop p{margin:9px 0 0;font-size:12px;color:#475569}' +
+    '.cm-btn:focus-visible,.cm-pop button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}' +
+    '@media (max-width:640px){.topnav .cm-btn{padding:0 9px}.topnav .cm-btn>span{display:none}.topnav .cm-btn>.cm-tg{display:flex}}@media print{.cm-btn,.cm-pop{display:none!important}}';
+  var btn, pop;
+  function paint() {
+    if (!btn) return;
+    btn.firstChild.style.background = 'linear-gradient(135deg,' + T[cur].paper + ' 50%,' + T[cur].a + ' 50%)';
+    btn.setAttribute('aria-label', '配色を選ぶ（いまは' + T[cur].n + '）');
+    pop.querySelectorAll('button').forEach(function (b) { var on = b.value === cur; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  }
+  function set(k, keep) {
+    if (!T[k]) return;
+    cur = k; if (keep) { try { localStorage.setItem(KEY, k); } catch (e) {} }
+    build(); paint();
+  }
+  function open(on) {
+    pop.hidden = !on; btn.setAttribute('aria-expanded', on);
+    if (!on) return;
+    var r = btn.getBoundingClientRect();
+    pop.style.top = Math.max(8, Math.min(r.bottom + 8, innerHeight - pop.offsetHeight - 8)) + 'px';
+    pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, innerWidth - pop.offsetWidth - 8)) + 'px';
+    pop.querySelector('[aria-checked=true]').focus();
+  }
+  function ui() {
+    var st = document.createElement('style'); st.id = 'cm-ui'; st.textContent = UI; document.head.appendChild(st);
+    btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cm-btn'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<i class="cm-ic"></i><span>配色</span>';
+    var nav = document.querySelector('.topnav .inner');
+    var wrap = document.createElement('div'); wrap.className = 'cm-wrap'; wrap.appendChild(btn);
+    if (hasBg()) {
+      bgb = document.createElement('button'); bgb.type = 'button'; bgb.className = 'cm-btn cm-bgb'; bgb.setAttribute('role', 'switch'); bgb.setAttribute('aria-label', '背景の写真を出す');
+      bgb.innerHTML = '<span>背景</span><span class="cm-tg"><i></i></span>';
+      bgb.addEventListener('click', function () { setBg(!bgOff, true); });
+      wrap.appendChild(bgb); setBg(bgOff);
+    }
+    if (nav) nav.appendChild(wrap); else { wrap.className += ' cm-float'; document.body.appendChild(wrap); }
+    pop = document.createElement('div'); pop.className = 'cm-pop'; pop.hidden = true; pop.setAttribute('role', 'radiogroup'); pop.setAttribute('aria-label', '配色');
+    pop.innerHTML = '<b>読みやすい配色を選ぶ</b>' + KEYS.map(function (k) {
+      var t = T[k];
+      return '<button type="button" role="radio" value="' + k + '"><span class="cm-sw"><i style="background:' + t.bg + '"></i><i style="background:' + t.paper + '"></i><i style="background:' + t.a + '"></i></span>' + t.n + '</button>';
+    }).join('') + '<p>このブラウザに残り，ほかの回の資料にも使われます．印刷は標準の色になります．</p>';
+    document.body.appendChild(pop);
+    btn.addEventListener('click', function (e) { e.stopPropagation(); open(pop.hidden); });
+    pop.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { forced = null; set(b.value, true); b.focus(); } });
+    pop.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); var k = KEYS[(KEYS.indexOf(cur) + d + KEYS.length) % KEYS.length]; set(k, true); pop.querySelector('[value=' + k + ']').focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target)) open(false); });
+    paint();
+  }
+
+  cur = forced || saved();
+  if (cur !== 'std') { root.style.background = T[cur].bg; build(); }      // 読み込み中に白く光らないように
+  function start() {
+    root.style.background = '';
+    ui(); build();
+    // あとから作られる欄や <style> にも効かせる
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+        var n = ms[i].addedNodes[j];
+        if (n.nodeType === 1 && n !== over && (n.tagName === 'STYLE' || (n.querySelector && n.querySelector('style,[style*="#"],[style*="rgb"]')))) return later();
+      }
+    }).observe(root, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  addEventListener('storage', function (e) { if (e.key === BG) setBg(bgSaved()); if (e.key === KEY && !forced) { cur = saved(); build(); paint(); } });
+  window.koitaColor = { set: set, get: function () { return cur; } };
+})();
+</script>
+<!-- colormenu:end -->
+</head><body>
+<div class="topnav"><div class="inner"><a class="brand" href="../">プログラミングJavaⅠ<small>DO Week　AI時代のプログラミング入門</small></a><div class="tn" id="tn" aria-hidden="true"></div><div class="who" id="who"></div></div></div>
+<main class="sheet">
+<div id="bar" class="bar" hidden></div>
+<div id="home">
+<img class="hero" src="movie/hero.jpg" width="1600" height="567" alt="案内役のヒナタ（左）とアオイ（右）．背景はデジタル空間">
+<div class="pad">
+<h1>AI時代のプログラミング入門</h1>
+<p>プログラミングが初めての人のための，動画と問題です．AIがプログラムを書いてくれる時代に，何を学ぶのかを，自分の頭で考えます．</p>
+<ul class="facts">
+<li>動画6本（約45分）と，問題20問，短いレポート</li><li>問題は，動画のあとに5問ずつ．10分が目安</li>
+<li>答えを送ると，すぐに解説が出る</li><li><b>成績には使いません．</b>安心して，まちがえてください</li>
+<li>提出のしめきり：<b>4月10日（土）23:59</b></li><li>動画が見られるのは：<b>4月30日（金）23:59 まで</b></li>
+</ul>
+<form class="start" id="start" novalidate>
+<h3>はじめに，学籍番号と氏名を入れてください</h3>
+<div class="row"><label class="f">学籍番号<input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="例：1116240000"></label><label class="f">氏名<input type="text" id="name" autocomplete="name" maxlength="40" placeholder="例：同志社 花子"></label><button class="btn" type="submit" id="go">はじめる</button></div>
+<p class="err" id="serr" role="alert"></p>
+<p class="small soft" style="margin:0">入れた学籍番号と氏名，問題の答え，レポート，動画をどこまで見たかを，担当教員（小板）の記録に残します．書きかけの答えは，このブラウザに残ります．続きは，同じパソコンの同じブラウザで開いてください．</p>
+</form>
+</div></div>
+<div id="app" hidden>
+<ol class="map" id="map" aria-label="90分の進み方"></ol><p class="mapnote" id="mapnote"></p>
+<div class="pad" id="stage" tabindex="-1" style="outline:none"></div>
+</div>
+<div id="fin" class="pad" hidden><h1>この教材の公開は，終わりました</h1><p>動画と問題が見られるのは，4月30日まででした．授業の資料は，<a href="../">授業資料のトップ</a>にあります．</p></div>
+<noscript><p class="pad">このページは，JavaScript を使える状態で開いてください．</p></noscript>
+</main>
+<script>
+// 受け手（Apps Script）の URL と，しめきり（日本時間）．しめきりは，受け手の「設定」のシートが優先
+var LIVE_URL = "https://script.google.com/macros/s/AKfycbxwpCwze3kL1RzDqUYoAe16NcwPs7iWxCbfbm9WsU36g4D662MotWNIHTIuZvvMUgFM/exec", MOVIE = "movie/", CLOSE = Date.parse("2027-04-10T23:59:59+09:00"), END = Date.parse("2027-04-30T23:59:59+09:00");
+var FILE = ["doweek0.mp4", "doweek1.mp4", "doweek2.mp4", "doweek3.mp4", "doweek4.mp4", "doweek5.mp4"], LEN = [183, 572, 591, 551, 550, 190];
+var SUB = [[[0.4,"H","アオイさん，見て見て！"],[2.1,"H","AIに「うるう年を判定するJavaを書いて」って頼んだら……"],[7.8,"H","ほら，あっという間にできた！"],[9.8,"H","これ，もうプログラミングの授業，いらなくない？"],[13.4,"A","いい質問だね．じゃあ，ひとつだけ聞くよ．"],[17.1,"A","そのプログラム，合ってる？"],[19.8,"H","え……．AIが書いたから……たぶん．"],[23.2,"A","その「たぶん」を，「合ってる」に変えられる人になる．"],[29.0,"A","それが，この授業の目標なんだ．"],[34.6,"A","みなさん，はじめまして．案内役のアオイです．"],[38.3,"H","プログラミングは初めての，ヒナタです！"],[41.3,"A","さて，生成AIを使ったことがある大学生は，どのくらいいると思いますか？"],[49.1,"H","半分くらい……？"],[50.3,"A","2023年は，46.7％．たしかに，半分くらいでした．"],[56.6,"A","それが，2024年は68.2％．"],[61.1,"A","そして2025年は，92.2％です．"],[65.2,"H","ほとんど全員だ……！"],[66.6,"A","もう「使うかどうか」ではなく，「どう使うか」の時代なんです．"],[72.2,"A","そこで，さっきの「うるう年」です．プログラムを2つ用意しました．"],[79.3,"A","2023年を入れると，どちらも「平年」．2024年は，どちらも「うるう年」．"],[87.1,"A","2000年も，同じ答えです．"],[89.5,"H","じゃあ，どっちも合ってるんだね．"],[92.0,"A","では，1900年を入れてみます．"],[95.5,"H","あれ，答えが違う！"],[97.4,"A","正しいのは，どちらでしょう．予想してみてください．"],[106.5,"A","答えは，動画4で確かめます．自分の予想を，覚えておいてくださいね．"],[114.0,"A","この授業は，全部で90分です．"],[117.5,"A","動画を見て，問題を解く．これを4回くり返して，最後に短いレポートを書きます．"],[124.6,"A","問題は，動画のすぐ下に出ます．早く終わったら，先へ進んでかまいません．"],[131.1,"H","問題かあ……．間違えたら，成績が下がる？"],[134.6,"A","大丈夫．成績にはつけません．安心して，間違えてください．"],[140.5,"A","間違えたところが，これから伸びるところです．"],[143.9,"A","ただし，約束がひとつ．先に自分の答えを書いてから，AIに聞くこと．"],[150.7,"A","赤の問題では，AIを使いません．"],[153.5,"A","黄色は，自分の答えを書いたあとに，質問だけ．"],[157.6,"A","緑は，自由に使ってかまいません．"],[160.6,"H","どうして，先に自分で書くの？"],[163.0,"A","AIの答えを先に見ると，「わかったつもり」になりやすいからです．"],[168.0,"A","それを確かめた研究を，最後の動画で紹介しますね．"],[172.1,"H","まず自分で考える，だね！"],[174.4,"A","そのとおり．では，動画1で会いましょう．"]],[[3.0,"A","動画1へ，ようこそ．今日のテーマは，「プログラムとは何か」です．"],[10.2,"H","コンピュータへの命令，でしょ？"],[12.8,"A","そうだね．じゃあ，その命令を，ヒナタくんに出してもらおう．"],[18.4,"A","相手は，このロボット．言われたことだけを，言われたとおりにやります．"],[24.1,"R","ご命令を，どうぞ．"],[26.2,"H","かんたん，かんたん．カップ麺を作って！"],[29.8,"R","「カップ麺を作る」の，やり方が，わかりません．"],[33.9,"H","え，そこから？ じゃあ，お湯を注いで．"],[38.5,"R","お湯を，注ぎます．"],[41.7,"H","わわっ，ふた！ ふたが閉まったままだよ！"],[44.8,"A","「ふたを開ける」って，言ってなかったね．"],[48.1,"H","ふたを開けて，お湯を注いで！"],[50.8,"R","注ぎます．注ぎます．注ぎます．"],[54.7,"H","ストップ，ストップ！ あふれてる！"],[57.5,"A","どこまで入れるか，言わなかったからね．"],[60.8,"H","今度こそ．内側の線まで入れて，待って！"],[64.8,"R","待ちます．"],[67.9,"H","……ねえ，いつまで待ってるの？"],[70.4,"R","いつまで待つか，聞いていません．"],[72.9,"H","めんが，のびちゃったよ……．"],[75.4,"A","さて．悪いのは，ロボットでしょうか？"],[81.3,"A","ロボットは，一度も間違えていません．言われたことを，そのとおりにやっただけです．"],[87.7,"H","足りなかったのは，ぼくの命令のほうか．"],[90.8,"A","では，ロボットにも伝わるように，書き直しましょう．"],[95.4,"A","ふたを，半分まで開ける．"],[97.5,"A","お湯を，内側の線まで注ぐ．"],[100.3,"A","ふたを閉じて，3分待つ．"],[102.6,"A","最後に，ふたを全部開ける．"],[105.4,"R","できました．"],[106.4,"H","やった！ おいしそう！"],[109.3,"A","コンピュータも，このロボットと同じです．"],[112.3,"A","とても速くて，とても正確．でも，こちらの気持ちは，くんでくれません．"],[119.3,"A","言われたことだけを．言われた順に．言われたとおりに，やります．"],[124.6,"H","じゃあ，プログラムって……．"],[126.9,"A","そう．プログラムとは，「あいまいさのない手順書」です．"],[133.4,"A","「ちょうどよく」「いい感じに」「適当に」．人どうしなら通じても，コンピュータには通じません．"],[141.4,"A","ここで，ひとつ考えてみましょう．コンピュータに伝わるのは，どれですか？"],[153.0,"A","答えは，イ．数字で決まっているので，誰が読んでも，同じになります．"],[159.8,"H","「少し」って，人によって違うもんね．"],[163.4,"A","あいまいな手順書は，大きな事故にもつながります．"],[167.5,"A","1999年，NASAの火星探査機が，火星に着くときに，行方不明になりました．"],[175.3,"A","地上のプログラムは，アメリカの単位．探査機のプログラムは，メートル法の単位．"],[182.0,"H","え，単位が，そろってなかったの！？"],[185.3,"A","そう．数字だけでは，まだあいまい．「何の数字か」まで書いて，はじめて伝わります．"],[194.2,"A","今度は，みなさんの番です．ロボットに，歯みがきをさせてください．"],[200.1,"A","紙かメモに，手順を4つ，書いてみましょう．時間は，50秒です．"],[256.8,"A","書けましたか？ では，ロボットの気持ちで，読み直してみましょう．"],[262.6,"A","歯みがき粉は，どれくらい？ 何分みがく？ 最後に，口をゆすぐ？"],[269.2,"H","あっ．「みがく」としか書いてない．ずっと，みがき続けちゃう！"],[274.3,"A","それに気づけたら，もう，プログラムを書く人の考え方です．"],[280.0,"A","では，間違った手順書を渡してしまったら，どうなるでしょう？"],[285.1,"A","2012年8月，アメリカの証券会社で，実際に起きた話です．"],[290.7,"A","株を注文するプログラムを新しくする作業に，間違いがありました．"],[295.4,"A","お客さんの注文は，212件．ところが，プログラムは．"],[300.9,"A","45分のあいだに，400万件をこえる注文を，出し続けました．"],[306.4,"H","よ，400万件！？"],[308.5,"A","損失は，4億6000万ドル以上．当時のお金で，およそ360億円です．"],[315.7,"H","どうして，止まらなかったの？"],[317.9,"A","コンピュータは，「おかしいな」と思って止まってはくれません．"],[323.1,"A","気づいて止めるのは，人間の仕事です．"],[327.2,"A","では，手順書の中身を見てみましょう．基本の部品は，たった3つです．"],[334.4,"A","1つめは，「順番に」．上から順に，ひとつずつ行います．"],[341.6,"H","順番が逆だと，また，ふたの上にお湯だね．"],[345.8,"A","2つめは，「もし〜なら」．場合によって，やることを変えます．"],[352.3,"A","もし，お湯が沸いているなら，注ぐ．そうでなければ，先に沸かす．"],[359.4,"A","駅の自動改札も，これで動いています．残高が足りているなら，開く．そうでなければ，閉じる．"],[369.4,"H","自動ドアは，「もし，人が来たなら，開く」だね！"],[374.0,"A","身の回りの「もし〜なら」を，1つ見つけてください．時間は，15秒です．"],[398.9,"A","エアコン，信号機，スマホの通知．気づかないところに，たくさんあります．"],[406.6,"A","3つめは，「くり返す」．同じことを，条件が変わるまで続けます．"],[412.2,"A","3分たつまで，「1秒待つ」をくり返す．"],[417.3,"H","あっ．さっきのロボットは，やめる条件がなかったんだ！"],[421.3,"A","そのとおり．くり返しには，「いつやめるか」が必要です．"],[426.8,"A","コンピュータになったつもりで，やってみましょう．"],[430.1,"A","数は，3から始めます．「2をたす」を，3回くり返す．いくつになりますか？"],[446.3,"A","3に2をたして，5．もう一度で，7．もう一度で，9．答えは，9です．"],[456.0,"H","ひとつずつ，順番にやれば，できるね．"],[460.1,"A","アプリも，ゲームも，基本は，この3つの組み合わせで動いています．"],[465.7,"H","たった3つで！？"],[467.7,"A","この手順書にも，3つとも入っています．どこにあるか，探してみてください．"],[482.9,"A","「もし〜なら」は，1番．「くり返す」は，3番と5番．"],[490.4,"A","そして全体が，「順番に」並んでいます．"],[494.7,"H","線に届くまで注ぐ，も，くり返しなのか．"],[498.5,"A","「〜まで」は，くり返しの合図です．"],[503.4,"H","でも，AIになら，「いい感じに」でも通じるよね？"],[508.0,"A","するどい．AIは，あいまいなところを，想像で埋めてくれます．"],[513.7,"A","でも，その想像が，あなたの考えと同じとは，限りません．"],[519.9,"A","だから，AIの時代ほど，「何を，どういう順に，いつまで」を，自分の言葉で言える力が，大切です．"],[531.6,"A","まとめです．"],[532.6,"A","プログラムとは，あいまいさのない手順書．"],[536.4,"A","部品は，「順番に」「もし〜なら」「くり返す」の3つ．"],[544.2,"A","そして，間違いに気づいて止めるのは，人間の仕事．"],[549.1,"A","では，動画を止めて，問題1に進みましょう．AIは使わず，自分の頭で考えてみてください．"],[558.4,"H","赤信号だね．よし，やってみる！"],[561.8,"A","間違えても，大丈夫．動画2で，また会いましょう．"]],[[3.0,"A","動画2へ，ようこそ．今日のテーマは，「Javaは，どう動くか」です．"],[10.8,"H","問題1の，傘の手順，書けたよ！「もし，降水確率が50％以上なら」って．"],[19.3,"A","いいね．数字で決めたから，誰が読んでも，同じになります．"],[24.9,"A","さて．「マインクラフト」というゲームを，知っていますか？"],[29.8,"H","もちろん！ ブロックで，なんでも作れるゲーム！"],[33.5,"A","すべての版を合わせて，3億本以上も売れた，世界的なゲームです．"],[39.1,"A","その1つが，「Java Edition」．この授業で学ぶ，Javaで書かれています．"],[45.8,"H","えっ，マイクラって，Javaなの！？"],[48.5,"A","この版は，Windowsでも，Macでも，Linuxでも遊べます．"],[54.0,"A","でも，これは，不思議なことなんです．ふつう，Windows用のソフトは，Macでは，そのまま動きません．"],[63.5,"H","たしかに．「Windows版」「Mac版」って，分かれてるよね．"],[68.6,"A","では，なぜJavaは，どのパソコンでも動くのか．予想してみてください．"],[81.7,"A","答えを見つけるために，パソコンの中を，のぞいてみましょう．"],[86.6,"A","これが，CPU．パソコンの中で，命令を実行している部品です．"],[92.9,"H","はじめまして，CPUさん！「5に3をたして」！"],[97.2,"R","……わかりません．"],[98.5,"H","え，じゃあ，英語で．「ファイブ，プラス，スリー！」"],[104.5,"R","……わかりません．"],[106.0,"A","CPUに分かるのは，「機械語」だけ．0と1で書かれた命令です．"],[111.6,"A","「5に3をたす」を，機械語で書くと，こうなります．"],[118.7,"R","8です．"],[119.9,"H","通じた！ でも，0と1だけなんて，書けないよ……．"],[124.3,"A","しかも，CPUの種類が違うと，機械語も違います．別の種類のCPUでは，こうです．"],[133.9,"H","ぜんぜん違う！ だから，Windows用のソフトは，Macで動かないのか．"],[139.4,"A","それが，大きな理由の1つです．ほかに，WindowsやMacという，OSの違いもあります．"],[147.7,"A","2020年，アップルは，MacのCPUを，自社で設計したものに切りかえると発表しました．"],[155.6,"H","それまでのソフトは，どうなるの？ 動かなくなる？"],[159.5,"A","そのままでは，動きません．そこでアップルが用意したのが，「翻訳」のソフトでした．"],[166.1,"A","前のCPU用のソフトを，新しいCPU用に翻訳して，動かしたんです．"],[172.6,"H","翻訳か．それなら，ぼくたちも使えそう！"],[176.1,"A","そのとおり．人は，読みやすい言葉で書く．それを翻訳して，コンピュータに渡す．"],[183.6,"A","その「読みやすい言葉」の1つが，Javaです．"],[188.5,"A","Javaが動くまでの道を，1枚の図にしましょう．"],[192.2,"A","まず，人が，Javaを書きます．ファイルの名前は，「Hello.java」．"],[200.8,"A","つぎに，「javac」が，翻訳します．翻訳のことを，「コンパイル」といいます．"],[209.0,"A","できあがるのが，「Hello.class」．翻訳ずみのファイルです．"],[215.5,"A","最後に，「java」が，それを実行します．画面に，文字が出ます．"],[222.9,"H","javacと，java．名前が，そっくりだ．"],[226.8,"A","「c」が付くほうが，翻訳．コンパイルの「c」です．付かないほうが，実行．"],[235.1,"A","では，実際の画面で見てみましょう．はじめは，Hello.javaだけです．"],[242.9,"A","javacで，翻訳します．画面には，何が出るでしょう？"],[252.6,"H","あれ？ 何も出ないよ．失敗しちゃった？"],[256.2,"A","大丈夫．何も出ないのが，成功です．翻訳しただけで，まだ実行していません．"],[263.9,"A","ファイルの一覧を，見てみると……．"],[267.4,"H","あっ．Hello.classが，ふえてる！"],[271.6,"A","中は，人には読めません．でも，先頭だけ，よく見てください．"],[278.7,"H","C，A，F，E……．カフェ！？"],[283.4,"A","Javaの翻訳ずみファイルは，必ずこれで始まります．コーヒーにちなんだ，しゃれだそうです．"],[290.9,"A","では，javaで，実行します．"],[295.4,"H","「こんにちは，同志社！」 出たー！"],[298.7,"A","javacには，もう1つ仕事があります．間違いを見つけると，翻訳を止めて，場所を教えてくれるんです．"],[307.5,"H","動かす前に，教えてくれるんだ．"],[310.2,"A","この話は，動画3で，くわしくやります．"],[315.4,"A","さあ，はじめの謎に戻りましょう．なぜJavaは，どのパソコンでも動くのか．"],[321.7,"A","鍵は，「java」の中にいる，「JVM」です．"],[325.8,"A","JVMは，Hello.classを読んで，そのパソコンの機械語で，CPUに伝えます．いわば，通訳です．"],[336.8,"H","あれ？ javacで，もう翻訳したのに？"],[340.4,"A","じつは，Hello.classは，まだ機械語ではありません．その一歩手前の，共通の言葉なんです．"],[350.5,"A","WindowsにはWindows用，MacにはMac用．それぞれに，専用のJVMが用意されています．"],[358.2,"H","じゃあ，Hello.classは，同じままでいいの？"],[363.3,"A","そうです．書き直さなくていい．パソコンごとの違いは，JVMが引き受けてくれます．"],[370.7,"H","だから，Java Editionは，どのパソコンでも遊べるんだ！"],[375.5,"A","1995年に登場したとき，Javaの合言葉は，「一度書けば，どこでも動く」でした．"],[384.8,"A","音楽にたとえてみましょう．Hello.classは，楽譜．JVMは，演奏する人です．"],[394.2,"A","楽譜は同じでも，ピアノの人も，ギターの人も，自分の楽器で演奏できますね．"],[401.0,"H","ぼくなら……，レシピと，料理する人かな．"],[404.8,"A","いいたとえですね．みなさんなら，何にたとえますか？"],[415.3,"A","ここで，図を見ずに，思い出してみましょう．Javaが動くまでの道を，紙に書いてください．45秒です．"],[470.5,"A","書けましたか？ Hello.javaを，javacが翻訳して，Hello.class．それを，javaが実行します．"],[483.1,"H","javacとjavaを，逆に書いちゃった……．"],[485.8,"A","大丈夫．思い出そうとしたことに，意味があるんです．"],[490.7,"A","アメリカの大学で行われた実験です．文章を覚えて，1週間後に，どれだけ思い出せるかを調べました．"],[499.3,"A","くり返し読んだ学生は，40％．"],[502.9,"A","読んだあとで，思い出す練習をくり返した学生は，61％でした．"],[509.1,"H","読み直すより，思い出すほうがいいの！？"],[512.0,"A","長く覚えておくには，そうなんです．だから，この動画も，何度も止まって，考えてもらっています．"],[521.6,"H","ねえ，AIに頼んだら，この道も，変わるの？"],[526.0,"A","変わりません．AIがチャットで書いてくれるのは，いちばん左，Hello.javaの中身です．"],[534.7,"A","それを翻訳して，動かして，出た結果が正しいかを決める．そこは，あなたの仕事です．"],[543.0,"H","動かしてみないと，合ってるか分からないもんね．"],[547.0,"A","まとめです．"],[548.0,"A","CPUに分かるのは，機械語だけ．だから，翻訳がいる．"],[553.4,"A","javacが翻訳して，javaが実行する．"],[556.9,"A","同じHello.classを，それぞれのパソコン用のJVMが動かす．"],[563.6,"A","では，動画を止めて，問題2に進みましょう．1番から4番は，AIを使いません．"],[571.9,"A","5番は，黄色信号．自分の答えを書いたあとで，AIに聞いて，比べてみてください．"],[579.4,"H","先に自分，あとでAI，だね！"],[582.5,"A","そのとおり．動画3で，また会いましょう．"]],[[3.0,"A","動画3へ，ようこそ．今日は，はじめて，Javaを読みます．"],[9.5,"H","えっ，書くんじゃなくて，読むの？"],[12.2,"A","はい．AIの時代は，読む力が，とても大切になりました．"],[17.8,"A","Googleでは，新しいコードの75％が，AIの書いたもの．それを，エンジニアが承認しています．"],[26.4,"H","4分の3も！ じゃあ，人の仕事は……？"],[30.0,"A","読んで，正しいかどうかを決めること．今日は，その第一歩です．"],[36.1,"A","今日のルールは，1つだけ．「動かす前に，予想する」．"],[41.5,"H","はずれたら，はずかしいなあ……．"],[43.7,"A","はずれても，いいんです．アメリカの大学生の，実験があります．"],[49.6,"A","10分間，文章を読んだ学生は，テストの正解率が，56％．"],[56.2,"A","先に2分，答えを予想して，残りの8分で読んだ学生は，75％でした．"],[63.9,"A","しかも，これは，はじめの予想が，はずれた問題だけの成績です．"],[70.0,"H","はずれても，予想したほうが，覚えられるんだ！"],[74.1,"A","では，最初のプログラムです．"],[77.1,"H","うわっ．英語と記号だらけ……．"],[79.4,"A","大丈夫．今日読むのは，まん中の，この2行だけです．"],[84.6,"A","まわりの行は，決まり文句．意味は，授業で学びます．今日は，気にしなくてかまいません．"],[93.1,"A","「System.out.println」は，長いけれど，意味は1つ．「画面に表示して」です．"],[105.5,"A","終わりの「;」は，日本語の「．」と同じ．文の終わりの印です．"],[111.4,"A","では，予想してください．動かすと，画面には，どう出るでしょう？"],[123.7,"H","「おなかがすいた！」って，1行で出る！"],[127.1,"A","おしい！ 答えは，2行です．"],[130.5,"A","printlnの「ln」は，line，つまり「行」のこと．表示したら，次の行に進みます．"],[139.4,"A","そして，上から順番に動く．動画1の，「順番に」と同じですね．"],[147.6,"A","次は，そっくりな2行です．ちがうのは，「\"」があるか，ないか．"],[155.2,"A","画面に，何と何が出るか，予想してください．"],[165.2,"H","どっちも，「15」でしょ？"],[167.4,"A","動かしてみます．"],[169.9,"H","えっ！ 上は，「10 + 5」のままだ！"],[173.5,"A","「\"」で囲むと，文字．コンピュータは，計算せずに，そのまま表示します．"],[181.3,"A","囲まないと，計算．答えの15が，表示されます．"],[186.4,"H","たった1つの記号で，ぜんぜん違うんだ．"],[190.3,"A","次は，「変数」．名前を付けた，箱のことです．"],[195.3,"A","priceという名前の箱を作って，150を入れる．「int」は，整数を入れる箱，という印です．"],[205.7,"A","ここで，大事なこと．「=」は，「等しい」という意味では，ありません．"],[212.9,"H","えっ，算数では，「等しい」だよ？"],[216.3,"A","Javaでは，「右のものを，左の箱に入れる」．左向きの矢印だと，思ってください．"],[224.4,"A","では，予想です．1個150円のおにぎりを，2個．「*」は，かけ算の記号です．"],[238.9,"H","150かける2で，300！"],[241.7,"A","正解です！ 箱の中身を取り出して，計算したんですね．"],[247.4,"A","もう1問．ここは，まちがえやすいところです．"],[251.9,"H","「hpは，hp引く3と等しい」？ そんなの，ありえないよ！"],[257.3,"A","「等しい」と読むと，おかしくなります．「右を計算して，左に入れる」と読んで，予想してください．"],[273.5,"A","まず，右．今のhpは10だから，10引く3で，7．それを，hpの箱に入れます．"],[283.1,"H","前に入っていた，10は？"],[285.5,"A","消えます．箱に入るのは，1つだけ．新しい値で，上書きされます．"],[292.5,"A","だから，画面に出るのは，7です．"],[296.1,"H","そっか！ ゲームで，ダメージを受けたときと同じだ．"],[300.7,"A","長いプログラムは，頭の中だけで追うと，まちがえます．そこで，よい方法があります．"],[308.6,"A","1行読むたびに，箱の中身を，紙に書く．「トレース」といいます．"],[315.3,"H","それなら，ぼくにもできそう！"],[317.7,"A","財布に500円．おにぎりと，お茶を買いました．最後のcoinはいくつか，1行ずつ書いてください．20秒です．"],[348.3,"H","500，350……，250！"],[351.9,"A","そのとおり．AIが書いた長いコードも，この方法で読めますよ．"],[357.6,"A","今度は，わざと，まちがえてみます．5行目の「)」を，1つ消すと……．"],[366.0,"H","うわっ，英語で怒られた！"],[368.2,"A","怒っていませんよ．これは，直す場所の，案内です．見るところは，2つだけ．"],[376.0,"A","1つめは，行の番号．「5」とあれば，5行目を見ます．"],[381.7,"A","2つめは，記号．「expected」は，「ここにあるはず」という意味です．"],[388.9,"H","5行目に，「)」があるはず……．あっ，閉じてない！"],[393.1,"A","そのとおり．英語が苦手でも，番号と記号だけで，見つけられましたね．"],[400.0,"A","でも，もっとこわいのは，気づかれないまま，通ってしまうまちがいです．"],[405.9,"A","2024年7月．世界中で，およそ850万台のWindowsが，いっせいに止まりました．"],[414.0,"A","飛行機が欠航し，病院や銀行にも，影響が出ました．"],[418.9,"H","サイバー攻撃！？"],[420.4,"A","いいえ．セキュリティソフトの更新で，項目の数が，1つ食いちがっていたんです．20個のはずが，21個．"],[430.3,"H","たった1つで，850万台……．"],[433.1,"A","配る前の検査も，通ってしまいました．だから，「動いた」で終わりにしない．"],[440.0,"A","「予想と同じだったか」まで，確かめるんです．"],[445.0,"A","では，総まとめです．カレー400円と，お茶100円の，合計を出すプログラム．"],[452.4,"A","動かすと，画面には何が出るか．1行ずつ読んで，紙に書いてください．20秒です．"],[481.1,"H","500円だから，「500」！ ……あれ？ totalが，囲まれてる！"],[486.3,"A","気づきましたね．画面に出るのは，「total」という文字．エラーは，出ません．"],[494.0,"H","「\"」を取れば，500になる！"],[497.4,"A","そうです．500と予想していたから，おかしいと気づけた．これが，読む力です．"],[505.0,"A","まとめです．"],[506.0,"A","「\"」で囲むと，文字．囲まないと，計算．"],[511.7,"A","「=」は，右を計算して，左の箱に入れる．"],[516.1,"A","エラーは，案内．行の番号と，記号を見る．"],[521.3,"A","では，動画を止めて，問題3に進みましょう．1番から4番は，AIを使いません．"],[529.5,"A","5番は，黄色信号．先に自分の予想を書いてから，AIに意味を聞いてください．"],[536.1,"H","動かす前に，予想．AIに聞く前にも，予想！"],[540.7,"A","そのとおり．動画4では，はじめに見た，うるう年の答えを確かめます．"]],[[3.0,"A","動画4へ，ようこそ．はじめに見た「うるう年」の，答え合わせです．"],[10.1,"H","待ってました！ ぼくの予想は，B！"],[13.5,"A","おさらいです．2つのプログラムに，4つの年を入れると，1900年だけ，答えが分かれました．"],[21.8,"A","あなたの予想は，どちらでしたか？"],[26.9,"H","1900は，4で割り切れるよ．だから，うるう年でしょ？"],[31.9,"A","実は，ルールは，3つあります．"],[35.2,"A","1つめ．4で割り切れる年は，うるう年．"],[39.3,"A","2つめ．ただし，100で割り切れる年は，平年．"],[44.3,"A","3つめ．それでも，400で割り切れる年は，うるう年．"],[49.8,"A","では，1900年は，どうなるでしょう．上から順に，考えてください．"],[64.2,"H","4で割れる．100でも割れる．400では……割れない．あっ，平年だ！"],[70.4,"A","正解です！ 正しいのは，Aのほうでした．"],[75.0,"H","やられた……．Bは，どこが，まちがっていたの？"],[79.0,"A","Bのプログラムを，読んでみましょう．「%」は，割った余りを出す記号です．"],[85.2,"A","「year % 4 == 0」は，「yearを4で割った余りが，0ならば」と読みます．"],[90.8,"H","ルールの1つめしか，書いてない！"],[93.9,"A","そのとおり．それなのに，2023年，2024年，2000年では，正しい答えが出ていました．"],[103.5,"A","エラーも出ない．だから，なかなか気づけないんです．"],[108.3,"A","では，AとBの答えが，次に分かれるのは，何年でしょう？ 15秒で，考えてください．"],[132.8,"H","100で割れて，400で割れない年だから……，2100年！"],[137.2,"A","そのとおり！ 今のプログラムが，そのころ，まだ動いているかもしれませんよ．"],[143.9,"A","これは，教科書の中だけの話では，ありません．"],[148.2,"A","2000年2月29日．全国の郵便局で，およそ1200台のATMが，動かなくなりました．"],[156.8,"H","えっ，どうして？"],[158.4,"A","機械の中のカレンダーに，2月29日が，入っていなかったんです．"],[164.1,"A","2024年2月29日には，日本の4つの県で，運転免許証の発行に，トラブルが起きました．"],[172.7,"A","これも，うるう日の処理が，原因とみられています．"],[176.8,"H","めったに来ない日だから，試すのを，忘れちゃうんだね．"],[181.4,"A","では，どうすれば，まちがいに気づけるでしょう．映画館のプログラムで，考えます．"],[188.6,"A","ルールは，「18歳以下は，子ども料金」．19歳からは，大人料金です．"],[195.9,"A","これは，授業用に，まちがいを1つ入れたプログラムです．"],[201.7,"H","10歳を入れたら，子ども料金．40歳なら，大人料金．……合ってるよ？"],[208.0,"A","まちがいを見つけられるのは，何歳を入れたときでしょう？ 15秒で，考えてください．"],[230.7,"H","「18歳以下」だから……，18歳！"],[233.6,"A","では，18を入れてみます．"],[237.9,"H","うわっ！ 18歳なのに，大人料金だ！"],[241.4,"A","「<」は，「より小さい」．18は，18より小さくないので，あてはまらないんです．"],[248.9,"A","「<=」にすれば，「以下」．これで，18歳も，子ども料金です．"],[256.0,"A","まちがいは，ルールが変わる，ちょうど境目に，かくれています．"],[261.4,"A","だから，境目と，その両どなりを試す．17，18，19の，3つです．"],[270.3,"H","うるう年なら，1900年と，2000年だ！"],[274.3,"A","すばらしい！ 大事なのは，「何回試すか」より，「どこを試すか」です．"],[281.0,"A","次は，AIを使ってプログラムを書いた人の，研究です．"],[286.0,"A","アメリカの大学が，47人に頼みました．AIを使う人と，使わない人に，分けて．"],[294.1,"H","AIを使ったほうが，いいコードになるに決まってるよ．"],[297.9,"A","ところが，AIを使った人のほうが，安全ではないコードを，書いていました．"],[303.9,"A","しかも，「自分のコードは安全だ」と，思いやすかったんです．"],[308.9,"H","まちがってるのに，自信だけある……．いちばん，こわいやつだ．"],[313.6,"A","でも，AIを疑って，頼み方を工夫した人は，弱点が，少なかった．"],[321.0,"A","これは，2022年ごろのAIでの実験です．でも，確かめる人が必要なのは，今も同じです．"],[330.8,"A","では，AIがまちがえたら，だれの責任でしょう？"],[336.3,"H","えっ……．まちがえた，AI？"],[339.0,"A","カナダの航空会社で，実際に，争いになりました．"],[343.5,"A","会社のチャットボットが，割引の手続きを，まちがって案内したんです．"],[349.1,"A","会社は，「チャットボットの答えに，責任はない」と主張しました．"],[354.4,"H","それで，どうなったの？"],[356.3,"A","結論は，「会社の責任」．お客さんに，お金を払うことになりました．"],[362.6,"A","「AIが言ったから」は，理由になりません．"],[366.5,"A","プログラムを書く人に聞いた調査でも，「大事な判断で，AIを信頼する」人は，6.6％だけ．"],[374.5,"A","多かったのは，「簡単に確かめられるなら，信頼する」．48％でした．"],[381.4,"H","プロも，確かめながら使ってるんだ．"],[384.7,"A","そこで，AIと付き合う，3つの手順です．"],[388.8,"A","1．自分で，予想する．"],[392.1,"A","2．AIに，頼む．"],[394.9,"A","3．動かして，確かめる．"],[398.5,"H","AIに，「動かした結果も書いて」って頼めば，3番は，いらなくない？"],[404.0,"A","いい質問です．でも，AIが「実行結果」と書いても，本当に動かしたとは，限りません．"],[412.4,"A","「たぶん，こうなる」という予想を，書いただけのこともあるんです．"],[417.9,"H","その「たぶん」を，ぼくが「合ってる」に変えるんだね！"],[423.4,"A","はじめに話したこと，覚えていてくれましたね！"],[427.4,"A","聞き方にも，コツがあります．「合ってる？」とだけ聞いても，確かめたことには，なりません．"],[435.9,"A","「18を入れたら，どの行を通って，何が出る？」のように，くわしく聞いてみましょう．"],[443.3,"H","それなら，自分の予想と，くらべられるね！"],[447.5,"A","では，練習です．身長が110センチ以上なら，「乗れます」と出すプログラムを，AIに頼みます．"],[456.9,"A","頼む前に，試す身長を3つと，その正しい答えを，紙に書いてください．20秒です．"],[486.1,"H","109は，乗れない．110と111は，乗れる！"],[490.8,"A","完ぺきです！ 境目と，その両どなりですね．"],[495.6,"A","先に答えを決めておけば，AIのコードが合っているかを，あなたが決められます．"],[502.1,"A","まとめです．"],[503.1,"A","いくつか合っていても，「いつも正しい」とは，限らない．"],[507.5,"A","ルールの境目と，その両どなりを，試す．"],[511.8,"A","正しいかを決めるのは，AIではなく，自分．"],[516.5,"A","では，動画を止めて，問題4に進みましょう．1番から4番は，AIを使いません．"],[524.7,"A","5番は，緑の信号．AIに，コードを書かせてかまいません．"],[530.2,"A","ただし，頼む前に，試す値と，正しい答えを，書いておくこと．"],[537.2,"H","先に，自分の答え！ もう，くせになってきたよ．"],[541.6,"A","その調子です．次は，いよいよ最後の動画です．"]],[[2.8,"A","最後の動画です．ここまで，よくがんばりました！"],[7.4,"H","はじめに言ってた，「研究」の話だよね？"],[10.5,"A","はい．「先に自分の答えを書いてから，AIに聞く」．その理由です．"],[16.7,"A","トルコの高校で，およそ1000人が参加した，数学の実験です．"],[21.8,"A","AIに，何でも聞けるグループ．練習の成績は，48％も，よくなりました．"],[30.1,"H","すごい！ 大成功だ！"],[32.4,"A","ところが，AIなしの試験では，ふつうに練習した人より，17％，悪かったんです．"],[40.8,"H","えーっ！ どうして？"],[42.6,"A","答えをもらうだけでは，自分で考える練習に，なっていなかったのでしょう．"],[48.5,"A","でも，つづきがあります．答えではなく，ヒントをくれるAIのグループです．"],[55.0,"A","練習は，127％よくなって，試験の成績も，下がりませんでした．"],[62.0,"H","AIが悪いんじゃなくて，使い方なんだね．"],[65.3,"A","そのとおり．だから，考えるのは，先に，自分です．"],[71.7,"A","今日，学んだことを，ふりかえります．"],[75.1,"A","プログラムは，あいまいさのない，手順書．"],[78.7,"A","Javaは，翻訳してから，動かす．"],[82.0,"A","動かす前に，結果を予想する．"],[84.7,"A","そして，境目を試して，確かめる．"],[88.3,"H","90分前のぼくに，教えてあげたいなあ．"],[92.1,"A","では，ヒナタさん．はじめに，こう言いましたね．"],[97.0,"H","「授業，いらなくない？」……．言いました．"],[100.2,"A","今なら，どう答えますか？"],[103.4,"H","うーん．AIは，書いてくれる．でも，合ってるかは，だれかが決めなきゃいけない．"],[110.1,"H","決めるには，読めなきゃ．だから……，授業，いる！"],[114.6,"A","いい答えです．自分の言葉で，言えましたね．"],[119.8,"A","今度は，みなさんの番です．最後に，短いレポートを書いてください．"],[125.9,"A","AIがプログラムを書いてくれる時代に，自分も読めるようになる必要は，あると思いますか？"],[132.7,"A","書くことは，2つ．1つめは，あなたの考え．「必要ない」でも，かまいません．"],[141.3,"A","2つめは，その理由になった，今日の問題か，動画の事例を，1つ．"],[148.2,"H","ぼくは，うるう年かな．予想，見事に，はずれたから．"],[153.1,"A","はずれた予想は，よい材料になりますよ．"],[156.5,"A","長さは，100字から150字．時間は，5分です．赤信号なので，AIは使いません．"],[165.4,"A","成績には，つけません．自分の考えを，自分の言葉で，書いてください．"],[172.7,"A","次は，教室です．今度は，あなたの手で，本物のJavaを動かします．"],[179.5,"H","予想して，動かして，確かめる！"],[182.6,"A","そのとおり．では，教室で！"]]];
+</script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); }, KEY = 'doweek-java1-2027';
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var V = [['はじめに', 3], ['プログラムとは何か', 10], ['Javaはどう動くか', 10], ['はじめてのJavaを，読む', 9], ['AIの答えを，確かめる', 9], ['まとめ', 3]];
+var STEPS = [['v', 0], ['v', 1], ['q', 1], ['v', 2], ['q', 2], ['v', 3], ['q', 3], ['v', 4], ['q', 4], ['v', 5], ['r', 0]];
+
+/* ---- 問題（正解と解説は，ここには書かない．送ったあとに受け手から返る） ---- */
+var LAMP = { r: ['', 'AIは使わない'], y: ['y', '自分の答えを書いてから，AIに質問'], g: ['g', '自分の答えを書いてから，AIに頼んでよい'] };
+var Q = {
+1: { t: '手順と，あいまいさ', q: [
+  { s: 'プログラムの説明として，最も近いのはどれですか．', o: ['コンピュータが，自分で考えた計画', 'コンピュータへの，あいまいさのない手順書', 'コンピュータの部品'] },
+  { s: 'カップ麺の手順を，正しい順に並べてください．（順番に押す）', seq: ['湯を注ぐ', '湯を沸かす', '3分待つ', '食べる'] },
+  { s: 'ロボットへの指示として，最もあいまいさがないのはどれですか．', o: ['お湯を，ちょうどよく入れる', 'お湯を，多すぎないように入れる', 'お湯を，内側の線まで入れる'] },
+  { s: '次の手順が終わったとき，数はいくつになっていますか．', pre: '数を1にする．\n数が10以下の間，「数を2倍にする」をくり返す．', jp: 1, n: '数' },
+  { l: 'r', s: '「傘を持っていくかどうか」を決める手順を，「もし〜なら」を使って書いてください．', own: '自分の手順', ph: 'もし……なら，' }] },
+2: { t: '翻訳と，実行', q: [
+  { s: 'CPUが，直接実行できるのはどれですか．', o: ['日本語', 'Javaのソースコード', '機械語'] },
+  { s: '正しい順に並べてください．（順番に押す）', seq: ['java で実行する', 'Hello.java を書く', 'javac で翻訳する'] },
+  { s: '<code>javac Hello.java</code> が成功しました．新しくできるファイルはどれですか．', o: ['<code>Hello.class</code>', '<code>Hello.txt</code>', '何もできない'] },
+  { s: 'Windowsで作った <code>Hello.class</code> を，Macでも動かしたい．Macに必要なものはどれですか．', o: ['Windows', 'Mac用のJVM', 'Mac用に書き直した <code>Hello.java</code>'] },
+  { l: 'y', s: '<code>javac</code> と <code>java</code> の違いを，自分のたとえで，1文で書いてください．', own: '自分のたとえ', ph: 'javac は……，java は……',
+    ask: 'プログラミングが初めての大学生です．Javaの javac と java の違いを，3文以内で説明してください．', cmp: 'AIの説明と，自分の説明で，違っていたところを1つ',
+    ex: 'javac は，人が書いたソースコード（.java）を，JVMが読める形（.class）に翻訳するコマンドです．java は，できた .class を読み込んで，実行するコマンドです．つまり，javac は「準備」，java は「本番」です．' }] },
+3: { t: '結果を，予想する', q: [
+  { s: '次の2行を実行すると，先に表示されるのはどれですか．', pre: 'System.out.println("おはよう");\nSystem.out.println("同志社");', o: ['おはよう', '同志社', '2つ同時'] },
+  { s: '次の2行を実行すると，画面には，それぞれ何と出ますか．', pre: 'System.out.println("1 + 2");\nSystem.out.println(1 + 2);', two: ['1行目', '2行目'] },
+  { s: '最後に，画面に出る数はいくつですか．', pre: 'int price = 120;\nint count = 3;\nSystem.out.println(price * count);', n: '画面に出る数' },
+  { s: '最後に，画面に出る数はいくつですか．', pre: 'int a = 5;\nint b = a;\na = 10;\nSystem.out.println(b);', n: '画面に出る数' },
+  { l: 'y', s: '次のエラーが出ました．何行目の，何が足りないと思いますか．', pre: "Hello.java:3: error: ';' expected", own: '自分の予想', ph: '……行目の，……が足りない',
+    ask: "Javaで Hello.java:3: error: ';' expected と出ました．どういう意味か，プログラミングが初めての人に分かるように，3文以内で教えてください．", cmp: '自分の予想は，合っていましたか．AIの説明で分かったことを1つ',
+    ex: 'Hello.java の3行目で，文の終わりにあるはずのセミコロン（;）が見つからない，という意味です．3行目の終わりを見て，; を足してください．もう一度 javac で翻訳すると，直ったかどうかが分かります．' }] },
+4: { t: '確かめ方を，考える', intro: '<p class="st" style="margin-top:0">1番と2番は，次のルールとプログラムを見て答えます．</p><p>ルール：合計が <b>3000円以上</b> なら，送料は無料．それより少なければ，500円．</p><pre class="code">if (total &gt; 3000) {\n    fee = 0;\n} else {\n    fee = 500;\n}</pre><p class="small soft">授業用に用意した，まちがいのある例です．</p>', q: [
+  { s: 'このプログラムのまちがいを見つけられるのは，合計をいくらにして試したときですか．', o: ['1000円', '3000円', '5000円'] },
+  { s: '1か所だけ直すなら，どれですか．', o: ['<code>&gt;</code> を <code>&gt;=</code> にする', '<code>3000</code> を <code>3001</code> にする', '<code>500</code> を <code>0</code> にする'] },
+  { s: 'あるプログラムを，10個の値で試したら，全部正しい結果でした．確実に言えるのはどれですか．', o: ['いつも正しい', '試した10個では，正しい', 'AIが書いたものである'] },
+  { s: 'AIが，コードと一緒に「実行結果：合格」と書いてきました．次にすることとして，最もよいのはどれですか．', o: ['そのまま提出する', 'AIに「本当？」と聞いて，終わる', '自分で動かして，確かめる'] },
+  { l: 'g', s: '「60点以上なら合格，それ以外は不合格」と表示するJavaを，AIに頼みます．頼む前に，試したい点数を3つと，その正しい結果を決めてください．', tri: 1,
+    ask: '点数を入れる変数 score が60以上なら「合格」，それ以外なら「不合格」と表示するJavaのプログラムを書いてください．', aip: 'AIが書いたコード（貼り付ける）', cmp: '3つとも，正しい結果になりそうですか．どの行を見て，そう考えましたか',
+    ex: 'int score = 75;\nif (score >= 60) {\n    System.out.println("合格");\n} else {\n    System.out.println("不合格");\n}', exc: 1 }] }
+};
+
+/* ---- 記憶：このブラウザに残す ---- */
+var S = { step: 0, v: {}, q: {}, r: {} }, mem = true;
+try { var j = JSON.parse(localStorage.getItem(KEY)); if (j && j.sid) S = j; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = false; } }
+var st = { state: 'open', off: 0, close: CLOSE, end: END, n: null }, cur = null, tick = null;
+function now() { return Date.now() + st.off; }
+function phase() { var t = now(); return FORCE || (st.state === 'before' ? 'before' : t > st.end ? 'end' : t > st.close ? 'closed' : 'open'); }
+var FORCE = (location.search.match(/[?&]state=(open|closed|end|before)/) || [])[1];
+
+/* ---- 送る ---- */
+function send(d, ms) {
+  d.sid = S.sid; d.name = S.name;
+  if (window.DEMO_SEND) return window.DEMO_SEND(d);
+  if (!LIVE_URL) return Promise.resolve({ ok: false, msg: 'まだ準備中です（送る先が入っていません）' });
+  var go = function () { var c = new AbortController(), k = setTimeout(function () { c.abort(); }, ms || 45000); return fetch(LIVE_URL, { method: 'POST', body: JSON.stringify(d), signal: c.signal }).then(function (r) { return r.json(); }).finally(function () { clearTimeout(k); }); };
+  return go().catch(function () { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(go); }).catch(function () { return { ok: false, net: 1, msg: '送れませんでした．答えは，このブラウザに残っています．ネットにつながっているかを確かめて，もう一度押してください．' }; });
+}
+function look() {
+  var p = window.DEMO_SEND ? window.DEMO_SEND(null) : LIVE_URL ? fetch(LIVE_URL).then(function (r) { return r.json(); }) : Promise.reject();
+  return p.then(function (r) { if (!r.ok) return; st.off = r.now - Date.now(); st.state = r.state; st.close = r.close || CLOSE; st.end = r.end || END; st.n = r.n; }).catch(function () {}).then(paint);
+}
+function paint() {   // 帯，名前，人数
+  var p = phase(), b = $('bar'), m = '';
+  if (p === 'end') { $('home').hidden = $('app').hidden = true; $('fin').hidden = false; b.hidden = true; var v = document.querySelector('video'); if (v) v.pause(); return; }
+  if (p === 'closed') m = '提出の受け付けは，' + ymd(st.close) + 'で終わりました．動画と答え合わせは，' + ymd(st.end) + 'まで使えます（記録には残りません）．';
+  if (p === 'before') m = '提出の受け付けは，まだ始まっていません．いま送った答えは，記録に残りません．';
+  if (!LIVE_URL && !window.DEMO_SEND) m = '準備中：送る先が，まだ入っていません．';
+  if (window.DEMO_SEND) m = '見本です．送った答えは，どこにも残りません．' + (m ? '　' + m : '');
+  b.textContent = m; b.hidden = !m;
+  $('who').innerHTML = S.sid ? '<b>' + esc(S.name) + '</b><br>' + esc(S.sid) + '　<button type="button" class="lnk" id="chg">変える</button>' : '';
+  if ($('chg')) $('chg').onclick = function () { $('sid').value = S.sid; $('name').value = S.name; leave(); $('app').hidden = true; $('home').hidden = false; $('go').textContent = '続きから'; $('sid').focus(); };
+  var n = st.n; $('mapnote').textContent = n && n.all ? '送った人：問題1　' + n.q[0] + '人　／　問題2　' + n.q[1] + '人　／　問題3　' + n.q[2] + '人　／　問題4　' + n.q[3] + '人　／　レポート　' + n.r + '人' : '動画と問題は，押すとそこへ進めます．早く終わったら，先へ進んでかまいません．';
+}
+function ymd(ms) { var d = new Date(ms + 9 * 3600e3); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日'; }
+
+/* ---- 地図 ---- */
+function label(s) { return s[0] === 'v' ? ['動画' + s[1], V[s[1]][1]] : s[0] === 'q' ? ['問題' + s[1], 10] : ['レポート', 5]; }
+function pct(i) { return ((S.v[i] || {}).b || []).length; }
+function isDone(s) { return s[0] === 'v' ? pct(s[1]) >= 90 || !!(S.v[s[1]] || {}).end : s[0] === 'q' ? !!(S.q[s[1]] || {}).res : !!S.r.t; }
+function map() {
+  $('map').innerHTML = STEPS.map(function (s, i) { var l = label(s), d = isDone(s); return '<li style="--m:' + l[1] + '" class="' + (s[0] === 'v' ? '' : 'q ') + (d ? 'done ' : '') + (i === S.step ? 'now' : '') + '"><button type="button" data-i="' + i + '"' + (i === S.step ? ' aria-current="step"' : '') + ' aria-label="' + l[0] + '　' + l[1] + '分' + (d ? '　済み' : '') + '">' + (l[1] < 4 ? l[0].replace('動画', '動画<br>') : l[0]) + (l[1] > 3 ? '<small>' + l[1] + '分</small>' : '') + '</button></li>'; }).join('');
+}
+$('map').onclick = function (e) { var b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+function leave() { if (cur && cur.leave) cur.leave(); cur = null; stop(); }
+function stop() { clearInterval(tick); $('tn').textContent = ''; }
+function go(i, quiet) {
+  leave(); S.step = i; save(); map();
+  var s = STEPS[i]; cur = i >= STEPS.length ? done() : s[0] === 'v' ? video(s[1]) : s[0] === 'q' ? quiz(s[1]) : report();
+  if (!quiet) { $('stage').focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, $('map').getBoundingClientRect().top + scrollY - 70) }); }
+}
+function nextName() { var s = STEPS[S.step + 1]; return s ? (s[0] === 'r' ? 'レポート' : label(s)[0]) : 'まとめ'; }
+function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+
+/* ---- 動画 ---- */
+function video(n) {
+  var d = S.v[n] || (S.v[n] = { b: [], p: 0, sent: 0 }), nm = nextName(), seen = {}; d.b.forEach(function (x) { seen[x] = 1; });
+  $('stage').innerHTML = '<div class="qhead"><h2>動画' + n + '　' + V[n][0] + '</h2><span class="soft small">' + mmss(LEN[n]) + '</span></div><div class="vbox"><video id="vd" controls playsinline preload="metadata" poster="' + MOVIE + 'p' + n + '.jpg" src="' + MOVIE + FILE[n] + '"></video><div class="over" id="ov" hidden><b>' + (STEPS[S.step + 1][0] === 'v' ? '次の動画へ' : '動画は，ここまで．' + nm + 'へ') + '</b><button type="button" class="btn" id="n1">' + nm + 'へ進む</button><button type="button" class="btn sub sm" id="re">もう一度見る</button></div></div><p class="err" id="ve" role="alert"></p><div class="nav2"><span class="soft small">聞き取りにくいときは，下の「字幕の全文」を開いてください．速さは，動画の右下のメニューで変えられます．</span><button type="button" class="btn sub" id="n2">' + nm + 'へ進む</button></div><details class="fold"><summary>字幕の全文（時刻を押すと，そこから見られます）</summary><ul class="subs">' + SUB[n].map(function (x) { return '<li><button type="button" data-t="' + x[0] + '">' + mmss(x[0]) + '</button><span>' + (x[1] === 'A' ? 'アオイ' : 'ヒナタ') + '</span><div>' + esc(x[2]) + '</div></li>'; }).join('') + '</ul></details>';
+  var v = $('vd'), last = 0;
+  v.addEventListener('loadedmetadata', function () { if (d.p > 5 && d.p < v.duration - 5) v.currentTime = d.p; });
+  v.addEventListener('timeupdate', function () { if (v.seeking || !v.duration) return; var k = Math.min(99, Math.floor(v.currentTime / v.duration * 100)); if (!v.paused && !seen[k]) { seen[k] = 1; d.b.push(k); } d.p = v.currentTime; if (Date.now() - last > 4000) { last = Date.now(); save(); } });
+  v.addEventListener('play', function () { $('ov').hidden = true; });
+  v.addEventListener('ended', function () { d.end = 1; d.p = 0; if (!seen[99]) { seen[99] = 1; d.b.push(99); } save(); map(); if (document.fullscreenElement) document.exitFullscreen(); else if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); $('ov').hidden = false; $('n2').className = 'btn go'; $('n1').focus({ preventScroll: true }); up(); });
+  v.addEventListener('error', function () { $('ve').textContent = '動画を読みこめませんでした．ページを開き直してください．'; });
+  $('n1').onclick = $('n2').onclick = function () { go(S.step + 1); }; $('re').onclick = function () { v.currentTime = 0; v.play(); };
+  $('stage').querySelector('.subs').onclick = function (e) { var b = e.target.closest('button'); if (b) { v.currentTime = +b.dataset.t; v.play(); v.scrollIntoView({ block: 'center' }); } };
+  if (d.end) $('n2').className = 'btn';
+  function up() { var p = d.b.length; if (p < d.sent + 5 && !(p >= 99 && d.sent < 99)) return; d.sent = p; save(); send({ act: 'watch', v: n, pct: Math.min(100, p >= 98 ? 100 : p) }); }
+  return { leave: function () { v.pause(); up(); v.removeAttribute('src'); v.load(); } };
+}
+addEventListener('pagehide', function () { save(); var s = STEPS[S.step]; if (!S.sid || !s || s[0] !== 'v' || !LIVE_URL || window.DEMO_SEND) return; var d = S.v[s[1]], p = d && d.b.length; if (p && p >= d.sent + 5) { d.sent = p; save(); try { navigator.sendBeacon(LIVE_URL, JSON.stringify({ act: 'watch', v: s[1], pct: Math.min(100, p), sid: S.sid, name: S.name })); } catch (e) {} } });
+
+/* ---- 残り時間 ---- */
+function timer(o, min, late) {
+  if (!o.s) { o.s = Date.now(); save(); }
+  var el = $('tm'), f = function () { var l = min * 60 - (Date.now() - o.s) / 1000, z = l <= 0; if (l < -3600) l = 0; el.className = 'timer' + (z ? ' over0' : ''); el.innerHTML = z ? '<small>' + late + '</small>' : '<small>あと</small>' + mmss(Math.ceil(l)); $('tn').textContent = z ? '時間です' : 'あと ' + mmss(Math.ceil(l)); };
+  f(); clearInterval(tick); tick = setInterval(f, 500);
+}
+function took(o) { return Math.min(999, Math.round((Date.now() - (o.s || Date.now())) / 6000) / 10); }
+
+/* ---- 問題 ---- */
+var AB = 'abcd', KN = 'アイウエ';
+function lamp(k) { return '<span class="lamp ' + LAMP[k][0] + '"><i></i>' + LAMP[k][1] + '</span>'; }
+function quiz(n) {
+  var D = Q[n], d = S.q[n] || (S.q[n] = { a: {}, c: {}, f: {} }), a = d.a, h = '';
+  D.q.forEach(function (q, i) {
+    var k = i + 1, b = '';
+    if (i === 0 && D.intro) h += '<div class="qc">' + D.intro + '</div>';
+    if (q.pre) b += '<pre class="code' + (q.jp ? ' jp' : '') + '">' + esc(q.pre) + '</pre>';
+    if (q.o) b += '<div class="opts" role="radiogroup" aria-label="' + k + '番の答え">' + q.o.map(function (t, x) { return '<label class="opt"><input type="radio" name="q' + k + '" value="' + AB[x] + '"' + (a[k] === AB[x] ? ' checked' : '') + '><span class="k">' + KN[x] + '</span><span>' + t + '</span></label>'; }).join('') + '</div>';
+    if (q.seq) b += '<div class="chips" data-seq="' + k + '">' + q.seq.map(function (t, x) { return '<button type="button" data-x="' + AB[x] + '">' + esc(t) + '</button>'; }).join('') + '</div><p class="seq" id="sq' + k + '" aria-live="polite"></p><button type="button" class="lnk small" data-clr="' + k + '">並べ直す</button>';
+    if (q.n) b += '<div class="inl"><label>' + q.n + '<input type="text" inputmode="numeric" maxlength="12" autocomplete="off" data-in="' + k + '" value="' + esc(a[k]) + '"></label></div>';
+    if (q.two) b += '<div class="inl">' + q.two.map(function (t, x) { return '<label>' + t + '<input type="text" maxlength="40" autocomplete="off" data-in="' + k + '" data-j="' + x + '" value="' + esc((a[k] || [])[x]) + '"></label>'; }).join('') + '</div>';
+    if (k < 5) b += '<fieldset class="conf"><legend style="float:left;margin-right:10px;padding:4px 0">自信は？</legend>' + ['ある', '半分', 'ない'].map(function (t, x) { return '<label><input type="radio" name="c' + k + '" value="' + AB[x] + '"' + (d.c[k] === AB[x] ? ' checked' : '') + '>' + t + '</label>'; }).join('') + '</fieldset>';
+    else b += free(q, d.f);
+    h += '<div class="qc" id="c' + k + '"><div class="t"><span class="no">' + n + '-' + k + '</span>' + lamp(q.l || 'r') + '</div><p class="st">' + q.s + '</p>' + b + '<div class="ansbox" id="r' + k + '"></div></div>';
+  });
+  $('stage').innerHTML = '<div class="qhead"><h2>問題' + n + '　' + D.t + '</h2><div class="timer" id="tm" role="timer"></div></div><p class="soft" id="lead">分からないときも，いちばん近いと思う答えを入れてください．答えを送ると，すぐに解説が出ます．</p><div id="sm"></div><form id="qf" novalidate>' + h + '<div class="nav2"><p class="err" id="qe" role="alert" style="flex:1"></p><button class="btn" type="submit" id="qs">送って，答え合わせをする</button></div></form><div class="nav2" id="skip"><span></span><button type="button" class="lnk small" id="sk">答えずに，' + nextName() + 'へ進む</button></div>';
+  var F = $('qf');
+  function seqs() { F.querySelectorAll('[data-seq]').forEach(function (c) { var k = c.dataset.seq, s = a[k] || '', q = D.q[k - 1]; c.querySelectorAll('button').forEach(function (b) { b.disabled = !!d.res || s.indexOf(b.dataset.x) >= 0; }); $('sq' + k).textContent = s ? [].map.call(s, function (x) { return q.seq[AB.indexOf(x)]; }).join('　→　') : 'ここに，押した順に並びます'; }); }
+  function gate() { var q = D.q[4], g = F.querySelector('.step2'); if (g) g.classList.toggle('lock', !ownOk(q, d.f)); }
+  F.addEventListener('input', function (e) { var t = e.target, k; if (t.name && t.name[0] === 'q') a[t.name.slice(1)] = t.value; else if (t.name && t.name[0] === 'c') d.c[t.name.slice(1)] = t.value; else if ((k = t.dataset.in)) { if (t.dataset.j) { a[k] = a[k] || ['', '']; a[k][t.dataset.j] = t.value; } else a[k] = t.value; } else if (t.dataset.f) { d.f[t.dataset.f] = t.value; gate(); } save(); });
+  F.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.x) { var k = b.parentNode.dataset.seq; a[k] = (a[k] || '') + b.dataset.x; seqs(); save(); }
+    if (b.dataset.clr && !d.res) { a[b.dataset.clr] = ''; seqs(); save(); }
+    if (b.dataset.cp != null) { var tx = D.q[4].ask, ok = function () { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = 'コピー'; }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText(tx).then(ok, sel); else sel(); }
+    function sel() { var r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector('p')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+  function miss() { for (var k = 1; k <= 4; k++) { var q = D.q[k - 1], v = a[k]; if (q.seq ? (v || '').length !== q.seq.length : q.two ? !v || !v[0].trim() || !v[1].trim() : !String(v || '').trim()) return [k, k + '番の答えが，まだです．']; if (!d.c[k]) return [k, k + '番の「自信は？」を選んでください．']; } return ownOk(D.q[4], d.f) ? null : [5, D.q[4].tri ? '5番の，試す点数と結果を3つ入れてください．' : '5番の，自分の答えを書いてください（10字以上）．']; }
+  F.onsubmit = function (e) {
+    e.preventDefault(); if (d.res) return; var m = miss(), er = $('qe');
+    if (m) { er.textContent = m[1]; $('c' + m[0]).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    er.textContent = ''; var b = $('qs'); b.disabled = true; b.textContent = '送っています…';
+    var ans = { own: ownText(D.q[4], d.f), ai: d.f.ai || '', cmp: d.f.cmp || '' }; for (var k = 1; k <= 4; k++) ans[k] = a[k];
+    send({ act: 'q', set: n, ans: ans, conf: d.c, min: took(d) }).then(function (r) {
+      b.disabled = false; b.textContent = '送って，答え合わせをする'; if (!$('qe') || cur !== me) { if (r.ok) { d.res = r; save(); map(); } return; }
+      if (!r.ok) { er.textContent = r.msg; return; }
+      d.res = r; save(); map(); show(); window.scrollTo({ top: $('sm').getBoundingClientRect().top + scrollY - 130, behavior: 'smooth' }); look();
+    });
+  };
+  function show() {
+    var r = d.res, on = !r; stop(); if (on) timer(d, 10, '10分たちました．入れられたところで，送ってください');
+    F.querySelectorAll('input,textarea,select').forEach(function (x) { x.disabled = !on; }); $('qs').hidden = !on; $('skip').hidden = !on; $('lead').hidden = !on; $('tm').hidden = !on; seqs(); gate();
+    for (var k = 1; k <= 5; k++) { var o = r && r.res[k], p = r && r.all && k < 5 ? r.all.p[k - 1] : null; $('r' + k).innerHTML = !o ? '' : '<div class="ans ' + (k === 5 ? 'fr' : o.ok ? '' : 'ng') + '"><div class="h">' + (k === 5 ? '答えの例と，点検' : o.ok ? '○　正解' : '×　ちがいました．　答え：' + esc(o.a)) + '</div>' + (k === 5 ? '<p>' + esc(o.a) + '</p>' : '') + '<p>' + esc(o.ex) + '</p>' + (k < 5 && !o.ok && d.c[k] === 'a' ? '<p class="grow">自信があったのに，ちがった．ここが，いちばん伸びるところです．</p>' : '') + (p != null ? '<p class="small soft">みんなの正解率：' + p + '%（' + r.all.n + '人）</p>' : '') + '</div>'; }
+    $('sm').innerHTML = !r ? '' : '<div class="sum"><div><b>4問中 ' + r.n + '問，合っていました</b><br><span class="small">' + (r.saved ? '送りました（' + esc(r.t) + '）．' : '記録には残していません．') + '下の解説を読んでから，次へ進んでください．</span></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn sub sm" id="ag">もう一度，といてみる</button><button type="button" class="btn" id="nx">' + nextName() + 'へ進む</button></div></div>';
+    if (r) { $('nx').onclick = function () { go(S.step + 1); }; $('ag').onclick = function () { delete d.res; d.s = 0; save(); map(); show(); }; }
+  }
+  $('sk').onclick = function () { go(S.step + 1); };
+  var me = { leave: function () {} }; show(); return me;
+}
+function ownOk(q, f) { return q.tri ? [0, 1, 2].every(function (i) { return /^[0-9０-９]{1,3}$/.test((f['p' + i] || '').trim()) && f['w' + i]; }) : (f.own || '').replace(/\s/g, '').length >= 10; }
+function ownText(q, f) { return q.tri ? [0, 1, 2].map(function (i) { return f['p' + i].trim() + '点 → ' + f['w' + i]; }).join('，') : f.own; }
+function free(q, f) {
+  var h = q.tri ? '<div class="inl" style="display:grid;gap:8px">' + [0, 1, 2].map(function (i) { return '<div class="inl" style="margin:0"><label>点数' + (i + 1) + '<input type="text" inputmode="numeric" maxlength="3" style="width:90px" data-f="p' + i + '" value="' + esc(f['p' + i]) + '"></label><label>→　正しい結果<select data-f="w' + i + '" style="width:130px"><option value="">選ぶ</option>' + ['合格', '不合格'].map(function (w) { return '<option' + (f['w' + i] === w ? ' selected' : '') + '>' + w + '</option>'; }).join('') + '</select></label></div>'; }).join('') + '</div>' : '<label class="f" style="margin-top:12px">' + q.own + '（10字以上）<textarea data-f="own" maxlength="1000" placeholder="' + esc(q.ph) + '">' + esc(f.own) + '</textarea></label>';
+  if (!q.ask) return h;
+  return h + '<div class="step2 lock"><p class="lk">上を書くと，AIに聞く欄が開きます．</p><div class="in"><h3>つぎに，AIに聞く</h3><p class="small soft">大学の Microsoft 365 Copilot などに，次の文を送ってください．まだ使えない人は，下の「AIの回答例」とくらべてもかまいません．</p><div class="ask"><p>' + esc(q.ask) + '</p><button type="button" class="btn sub sm" data-cp>コピー</button></div><details class="fold" style="margin-top:12px"><summary>AIの回答例（AIがまだ使えない人へ）</summary>' + (q.exc ? '<pre class="code">' + esc(q.ex) + '</pre>' : '<p>' + esc(q.ex) + '</p>') + '<p class="small soft">この教材のために用意した文です．AIの答えは，聞くたびに変わります．</p></details><label class="f" style="margin-top:14px">' + (q.aip || 'AIの答え（貼り付けてよい）') + '<textarea data-f="ai" maxlength="4000"' + (q.exc ? ' style="font-family:Consolas,Menlo,monospace"' : '') + '>' + esc(f.ai) + '</textarea></label><label class="f" style="margin-top:14px">' + q.cmp + '<textarea data-f="cmp" maxlength="1000">' + esc(f.cmp) + '</textarea></label></div></div>';
+}
+
+/* ---- レポート ---- */
+function report() {
+  var d = S.r;
+  $('stage').innerHTML = '<div class="qhead"><h2>最後の，レポート</h2><div class="timer" id="tm" role="timer"></div></div><p>' + lamp('r') + '　<span class="soft small">自分の言葉で書いてください．成績には使いません．</span></p><div class="topic">AIがプログラムを書いてくれる時代に，自分もプログラムを読めるようになる必要は，あると思いますか．</div><form id="rf" novalidate><label class="f" style="margin-top:18px">①　あなたの考え　<span class="soft small">「必要ない」でもかまいません</span><textarea id="ra" maxlength="1500">' + esc(d.a) + '</textarea></label><label class="f" style="margin-top:16px">②　そう考えた理由になった，今日の問題か，動画の事例・データを1つ　<span class="soft small">例：1900年の予想がはずれた，止まったATMの話</span><textarea id="rb" maxlength="1500">' + esc(d.b) + '</textarea></label><p class="cnt" id="rc"></p><div class="nav2"><p class="err" id="re" role="alert" style="flex:1"></p><button class="btn" type="submit" id="rs">レポートを送る</button></div></form><div id="ro"></div>';
+  var A = $('ra'), B = $('rb');
+  function cnt() { var n = (A.value + B.value).replace(/\s/g, '').length; $('rc').textContent = 'あわせて ' + n + '字' + (n < 100 ? '（目安は100〜150字）' : n <= 150 ? '（ちょうどよい長さです）' : '（目安の150字をこえています．このまま送ってもかまいません）'); }
+  A.oninput = B.oninput = function () { d.a = A.value; d.b = B.value; save(); cnt(); }; cnt();
+  function fin() { $('ro').innerHTML = !d.t ? '' : '<div class="sum"><div><b>レポートを受け取りました</b><br><span class="small">' + esc(d.t) + '．' + (phase() === 'open' ? '書き直したいときは，しめきりまで，何度でも送れます．' : '') + '</span></div><button type="button" class="btn" id="dn">今日のまとめを見る</button></div>'; if (d.t) { $('dn').onclick = function () { go(STEPS.length); }; stop(); $('tm').hidden = true; $('rs').textContent = '書き直して，もう一度送る'; $('rs').className = 'btn sub'; } }
+  if (phase() === 'closed' && !/^T/i.test(S.sid)) { A.disabled = B.disabled = true; $('rs').hidden = true; $('tm').hidden = true; $('re').textContent = 'レポートの受け付けは，' + ymd(st.close) + 'で終わりました．'; } else timer(d, 5, '5分たちました．書けたところで，送ってください');
+  $('rf').onsubmit = function (e) { e.preventDefault(); var er = $('re'), b = $('rs'), bt = b.textContent; if (!A.value.trim() || !B.value.trim()) { er.textContent = !A.value.trim() ? '①の，あなたの考えを書いてください．' : '②の，理由になった問題か事例を書いてください．'; (!A.value.trim() ? A : B).focus(); return; }
+    er.textContent = ''; b.disabled = true; b.textContent = '送っています…'; send({ act: 'report', a: A.value, b: B.value, min: took(d) }).then(function (r) { b.disabled = false; b.textContent = bt; if (!r.ok) { er.textContent = r.msg; return; } d.t = r.t; save(); map(); if (cur === me) { fin(); $('dn').focus(); } look(); }); };
+  fin(); var me = {}; return me;
+}
+
+/* ---- まとめ ---- */
+function done() {
+  var rows = [1, 2, 3, 4].map(function (n) { var r = (S.q[n] || {}).res; return '<tr><th scope="row">問題' + n + '　' + Q[n].t + '</th><td>' + (r ? '4問中 ' + r.n + '問' : 'まだ') + '</td><td>' + (r ? ([1, 2, 3, 4].filter(function (k) { return !r.res[k].ok; }).map(function (k) { return n + '-' + k; }).join('，') || 'なし') : '－') + '</td></tr>'; }).join('');
+  $('stage').innerHTML = '<h2>おつかれさまでした！</h2><p>まちがえたところが，これから伸びるところです．気になる問題は，上の地図から見直せます．</p><table class="res"><tr><th>問題</th><th>合っていた数</th><th>まちがえた番号</th></tr>' + rows + '<tr><th scope="row">レポート</th><td colspan="2">' + (S.r.t ? '送りました（' + esc(S.r.t) + '）' : 'まだ') + '</td></tr></table><p style="margin-top:18px">予想して，動かして，確かめる．では，教室で会いましょう．</p><div class="nav2"><span class="small soft">自分の答えとレポートを，手もとに残せます．</span><button type="button" class="btn sub" id="dl">自分の記録を保存する</button></div>';
+  $('dl').onclick = function () {
+    var L = ['プログラミングJavaⅠ DO Week　AI時代のプログラミング入門', S.sid + '　' + S.name, ''];
+    [1, 2, 3, 4].forEach(function (n) { var d = S.q[n] || { a: {}, f: {} }, r = d.res; L.push('■ 問題' + n + '　' + Q[n].t + (r ? '（4問中 ' + r.n + '問）' : '（まだ）')); Q[n].q.forEach(function (q, i) { var k = i + 1, v = d.a[k]; if (k < 5) { v = q.o ? (v ? KN[AB.indexOf(v)] : '') : q.seq ? [].map.call(v || '', function (x) { return q.seq[AB.indexOf(x)]; }).join(' → ') : q.two ? (v || []).join(' ／ ') : v; L.push(n + '-' + k + '　' + (v || '－') + (r ? '　' + (r.res[k].ok ? '○' : '×　答え：' + r.res[k].a) : '')); } else L.push(n + '-5　' + (ownOk(q, d.f) ? ownText(q, d.f) : d.f.own || '－') + (d.f.cmp ? '\n　　くらべて：' + d.f.cmp : '')); }); L.push(''); });
+    L.push('■ レポート' + (S.r.t ? '（' + S.r.t + '）' : '（まだ送っていない）'), '① ' + (S.r.a || '－'), '② ' + (S.r.b || '－'));
+    var u = URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/plain' })), x = document.createElement('a'); x.href = u; x.download = 'DOWeek_' + S.sid + '.txt'; x.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+  };
+  return {};
+}
+
+/* ---- はじめる ---- */
+$('start').onsubmit = function (e) {
+  e.preventDefault(); var s = $('sid').value.normalize('NFKC').replace(/[\s-]/g, '').toUpperCase(), n = $('name').value.trim(), er = $('serr');
+  if (!/^(\d{8,10}|T\d{3})$/.test(s)) { er.textContent = '学籍番号を，数字だけで入れてください（8〜10桁）．'; $('sid').focus(); return; }
+  if (!n) { er.textContent = '氏名を入れてください．'; $('name').focus(); return; }
+  er.textContent = '';
+  if (S.sid && S.sid !== s && confirm('前に使っていた人（' + S.sid + '）の答えが，このブラウザに残っています．消して，新しく始めますか．\n「キャンセル」を押すと，答えを残したまま，学籍番号だけを直します．')) S = { step: 0, v: {}, q: {}, r: {} };
+  S.sid = s; S.name = n; save(); enter(); if (!mem) $('ve') && ($('ve').textContent = 'このブラウザでは，書きかけの答えを残せません．途中で閉じないでください．');
+};
+function enter() { $('home').hidden = true; $('app').hidden = false; paint(); go(Math.min(S.step, STEPS.length), true); window.scrollTo(0, 0); }
+paint(); if (phase() !== 'end' && S.sid) enter(); look(); setInterval(look, 300000);
+})();
+</script>
+<!-- sitefooter:start -->
+<style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
+<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-29 03:58</b></span></div></footer>
+<script>(function(){
+var f=document.querySelector('footer.nislab-foot');if(!f)return;
+try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);
+ if(c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)')f.style.background=c.backgroundColor;
+ if(c.borderBottomColor&&parseFloat(c.borderBottomWidth)>0)f.style.borderTopColor=c.borderBottomColor;}}catch(e){}
+var busy=false;
+function lift(){busy=false;var h=f.offsetHeight,vh=innerHeight;
+ var els=document.body.querySelectorAll(':scope > *, :scope > * > *');
+ for(var i=0;i<els.length;i++){var el=els[i];if(el===f||f.contains(el))continue;
+  var cs=getComputedStyle(el);if(cs.position!=='fixed')continue;
+  var b=el.getAttribute('data-nf-b');
+  if(b===null){if(cs.bottom==='auto'||cs.top!=='auto'&&parseFloat(cs.top)<vh*0.5)continue;
+   b=parseFloat(cs.bottom);if(!(b<120))continue;el.setAttribute('data-nf-b',b);}
+  el.style.setProperty('bottom',(parseFloat(b)+h)+'px','important');}}
+function req(){if(!busy){busy=true;requestAnimationFrame(lift);}}
+req();addEventListener('load',req);addEventListener('resize',req);
+try{new MutationObserver(req).observe(document.body,{childList:true,subtree:false});}catch(e){}
+setTimeout(req,1500);
+})();</script>
+<!-- sitefooter:end -->
+</body></html>
