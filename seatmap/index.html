@@ -17,7 +17,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
 .seg button[aria-pressed=true]{background:var(--teal);color:#fff}
 .note{color:var(--soft);font-size:14px;margin-top:10px}
 </style></head><body>
-<header class="in"><p class="note" style="margin:0 0 6px"><a href="../">← 授業資料のトップ</a>　座席表の見本（試作）．押しても記録は残りません．</p><h1>Java1 座席表の見せ方（JM404・405・406）</h1>
+<header class="in"><p class="note" style="margin:0 0 6px"><a href="../">← 授業資料のトップ</a>　座席表の見本（試作）．押しても記録は残りません．　<span data-view="seatmap"></span></p><h1>Java1 座席表の見せ方（JM404・405・406）</h1>
 <div class="bar">
 <div class="seg" id="views" role="group" aria-label="画面"><button data-v="teacher">教員用・スクリーン</button><button data-v="student">学生用・資料の中</button><button data-v="gate">入口</button></div>
 <div class="seg" id="scenes" role="group" aria-label="場面"><button data-s="0">授業の開始前</button><button data-s="1">演習中</button><button data-s="2">終盤</button></div>
@@ -178,4 +178,18 @@ $('hon').addEventListener('click',()=>{if(!call)call=Date.now();draw()});$('hoff
 $('gno').addEventListener('input',msg);$('gform').addEventListener('submit',e=>{e.preventDefault();msg()});
 const go=()=>{const h=location.hash.slice(1);if(['teacher','student','gate'].includes(h))view=h;draw()};
 addEventListener('hashchange',go);go();
-}</script></body></html>
+}</script><script>
+/* 閲覧数（2026-12-31，小板）．publish.py が，公開するページの最後に入れる．[data-view="名前"] の所に「閲覧 12回」と出す．
+   COUNT に名前があれば，そのページを開いた1回も数える（同じブラウザで30分以内に開き直した分は数えない）．
+   数はスプレッドシート「Java1 DO Week 動画（2027年度）」の「閲覧数」．新しい資料を足すときは，そのシートに行を足す */
+(function () {
+  var URL = 'https://script.google.com/macros/s/AKfycbxwpCwze3kL1RzDqUYoAe16NcwPs7iWxCbfbm9WsU36g4D662MotWNIHTIuZvvMUgFM/exec', COUNT = 'seatmap', K = 'koita-view', m = {}, t = Date.now();
+  function show(r) { if (r && r.views) document.querySelectorAll('[data-view]').forEach(function (x) { var n = r.views[x.getAttribute('data-view')]; x.textContent = n == null ? '' : '閲覧 ' + n.toLocaleString() + '回'; }); }
+  function read(p) { return p.then(function (r) { return r.json(); }).then(show).catch(function () {}); }
+  try { m = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+  if (!COUNT || t - (m[COUNT] || 0) < 18e5) { read(fetch(URL)); return; }
+  m[COUNT] = t; try { localStorage.setItem(K, JSON.stringify(m)); } catch (e) {}
+  read(fetch(URL, { method: 'POST', body: JSON.stringify({ act: 'view', k: COUNT }) }));
+})();
+</script>
+</body></html>
